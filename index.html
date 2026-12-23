@@ -62,6 +62,10 @@ function $(s){return document.getElementById(s)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fold(s){var o='';for(var i=0;i<s.length;i++)o+=F[s[i]]||s[i];return o.toLowerCase()}
 var V=[],CH={};B.forEach(function(b){for(var c in b.c||{}){CH[b.id+c]=b.c[c].map(function(x){var p=x[0].split(/\D+/),v={b:b,c:+c,l:x[0],s:x[0][0]==='補'?-1:+p[0],e:x[0][0]==='補'?-1:+p[p.length-1],t:x[1],f:fold(x[1]),k:V.length};V.push(v);return v})}});
+var DUP={15052:1,15553:1,15579:1,15698:1,16485:1,15880:1,15896:1,15949:1,16051:1,16052:1,16090:1,16126:1,16133:1,16135:1,16136:1,16137:1,16167:1,16184:1,16185:1,16186:1,16187:1,16188:1,16189:1,16190:1,16192:1,16193:1,16194:1,16195:1,16196:1,16197:1,16199:1,16323:1,16486:1,16553:1,17163:1,17828:1,17887:1,17988:1};D.dic=D.dic.filter(function(d){return!DUP[d.id]});
+D.note=D.note.replace(/辭典 \d+ 條/,'辭典 '+D.dic.length+' 條');
+function nz(s){return s.replace(/[\s（）()\[\]【】、,，\/《》]/g,'')}
+D.dic.forEach(function(d){var m=d.x.match(/^([^\n]{1,40}?)（([A-Za-z][^\n]{0,90}?)）\s*/);if(m&&nz(m[1])===nz(d.t)&&d.x.length>m[0].length){d.x=d.x.slice(m[0].length);if(!d.e)d.e=m[2].replace(/,/g,', ')}});
 D.dic.forEach(function(d){d.ft=fold(d.t);d.fx=fold(d.x);d.fe=d.e.toLowerCase()});
 var CC=D.cat,CN={};CC.forEach(function(c,i){c.i=i;c.f=fold(c.x);c.fh=fold(c.h);CN[c.n]=c});
 var ALT={'麻瘋':'癩病','麻風':'癩病','痲瘋':'癩病','痲瘋病':'癩病','麻瘋病':'癩病','隱多珥':'恩多爾','亞伯拉罕':'亞巴郎','亞伯蘭':'亞巴郎','以撒':'依撒格','雅各':'雅各伯','約瑟':'若瑟','挪亞':'諾厄','夏娃':'厄娃','該隱':'加音','亞伯':'亞伯爾','撒拉':'撒辣','利百加':'黎貝加','拉結':'辣黑耳','利亞':'肋阿','以掃':'厄撒烏','夏甲':'哈加爾','以實瑪利':'依市瑪耳','便雅憫':'本雅明','麥基洗德':'默基瑟德','迦南':'客納罕','伯特利':'貝特耳','示劍':'舍根','所多瑪':'索多瑪','蛾摩拉':'哈摩辣','摩西':'梅瑟','耶和華':'上主','神':'天主','上帝':'天主','大衛':'達味','所羅門':'撒羅滿','保羅':'保祿','彼得':'伯多祿','約翰':'若望','馬利亞':'瑪利亞','聖靈':'聖神','彌賽亞':'默西亞','巴別塔':'巴貝耳','割禮':'割損'};
