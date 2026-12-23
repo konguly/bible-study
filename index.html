@@ -117,7 +117,7 @@ $('f').onsubmit=function(e){e.preventDefault();limB=40;limD=20;limC=20;run();win
 $('home').onclick=function(){go('')};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 window.__t={V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home()}
 (function(){
-var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function db(cb,fail){var r=indexedDB.open('bible-study',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){cb(r.result)};r.onerror=fail}
 function load(cb,fail){db(function(d){var q=d.transaction('kv').objectStore('kv').get('data');q.onsuccess=function(){cb(q.result)};q.onerror=fail},fail)}
 function save(t,cb,fail){db(function(d){var x=d.transaction('kv','readwrite');x.objectStore('kv').put(t,'data');x.oncomplete=cb;x.onerror=x.onabort=fail},fail)}
@@ -125,7 +125,7 @@ function hide(v){document.querySelector('#f').style.display=document.querySelect
 function msg(t){document.getElementById('im').textContent=t}
 function screen(back){hide(true);
  m.innerHTML='<div class="cols one"><section>'+(ios&&!app?'<h2>先放到桌面</h2><div class="card">1. 按 Safari 的「分享」按鈕（方框加向上箭頭）。<br>2. 往下找「加入主畫面」，再按「加入」。<br>3. 回到桌面，從「查經平台」圖示打開，再匯入資料。<br><br>請從桌面圖示打開後再匯入，在這裡匯入的資料不會帶過去。</div>':'')+
- '<h2>匯入資料</h2><div class="card">選擇「聖經查經資料.json」。資料只存在這支裝置裡，不會上傳。匯入一次後，沒有網路也能查。<p style="margin:14px 0 4px"><label class="chip" style="display:inline-block;background:#a8272d;color:#fff;border:0;padding:10px 22px;font-weight:700">匯入資料<input id="file" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label></p><p id="im" class="en" role="status" style="margin:6px 0 0"></p></div>'+(back?'<button class="chip" id="bk">回到查詢</button>':'')+'</section></div>';
+ '<h2>匯入資料</h2><div class="card">選擇「聖經查經資料.json」。資料只存在這台裝置裡，不會上傳。匯入一次後，沒有網路也能查。<p style="margin:14px 0 4px"><label class="chip" style="display:inline-block;background:#a8272d;color:#fff;border:0;padding:10px 22px;font-weight:700">匯入資料<input id="file" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label></p><p id="im" class="en" role="status" style="margin:6px 0 0"></p></div>'+(back?'<button class="chip" id="bk">回到查詢</button>':'')+'</section></div>';
  if(back)document.getElementById('bk').onclick=function(){location.reload()};
  document.getElementById('file').onchange=function(){var f=this.files[0];if(!f)return;msg('讀取中，請稍等…');var r=new FileReader();
   r.onerror=function(){msg('檔案讀不到。請先把它下載到「檔案」，再選一次。')};
