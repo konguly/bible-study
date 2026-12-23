@@ -14,8 +14,8 @@ h1 button{all:unset;cursor:pointer}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.top h1{margin:0}.fs{display:flex;gap:6px;flex:none}.fs button{min-width:44px;height:36px;border:1px solid #ffffff66;border-radius:8px;background:transparent;color:#fff;cursor:pointer;padding:0 8px;line-height:1;user-select:none;-webkit-user-select:none;touch-action:manipulation}.fs button:disabled{opacity:.4}.dh .fs button{border-color:var(--line);color:var(--ink)}.dh .fs{margin-left:auto}.dh{font-size:16px}.dh #dti{min-width:0}.dh #dx{white-space:nowrap;flex:none;font-size:16px;padding:8px 4px}form{display:flex;gap:8px}input[type=search]{flex:1;min-width:0;font:inherit;font-size:18px;padding:9px 14px;border:0;border-radius:8px;background:#fff;color:#1d2433}
 button,select{font:inherit}form button{border:0;border-radius:8px;background:var(--red);color:#fff;padding:0 22px;font-weight:700;cursor:pointer;background:#a8272d}
 .tools{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.tools button,.tools select{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:3px 12px;cursor:pointer;font-size:15px}
-.tools option{color:#1d2433;background:#fff}.tools button[aria-pressed=true]{background:#fff;color:#1f2f4d;font-weight:700}
+.tools button{background:transparent;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:3px 12px;cursor:pointer;font-size:15px}
+.tools button[aria-pressed=true]{background:#fff;color:#1f2f4d;font-weight:700}
 :focus-visible{outline:3px solid #6fa0ff;outline-offset:2px}
 main{max-width:1400px;margin:auto;padding:16px 16px 110px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}.cols.one{grid-template-columns:minmax(0,820px);justify-content:center}
@@ -30,6 +30,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .en{color:var(--mute);font-size:.9em}.dt{font-size:1.19em;font-weight:700}.body p{margin:0 0 .8em}
 .pick{font-size:.9em;color:var(--mute);white-space:nowrap;cursor:pointer;padding:4px 0}.pick input{width:18px;height:18px;vertical-align:-4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer;font-size:.94em}
+.chip[aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--link);font-weight:700}
 .note{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.94em}
 .v{margin:.25em 0}.v sup{color:var(--red);font-family:sans-serif;font-size:.67em;margin-right:4px}.v.hit{background:var(--soft);border-radius:6px;padding:2px 8px;margin-left:-8px;margin-right:-8px}
 #tray{position:fixed;left:0;right:0;bottom:0;background:var(--head);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:6}#tray .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -40,8 +41,7 @@ footer{max-width:1400px;margin:auto;padding:0 16px 100px;color:var(--mute);font-
 </style></head><body>
 <header><div class="in"><div class="top"><h1><button id="home">聖經查經平台</button></h1><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span></div>
 <form id="f"><input id="q" type="search" autocomplete="off" placeholder="關鍵字、創 12:1-3、教理 1030" aria-label="輸入關鍵字或章節"><button>查詢</button></form>
-<div class="tools"><button data-m="all" aria-pressed="true">全部</button><button data-m="b">聖經</button><button data-m="d">辭典</button><button data-m="c">教理</button>
-<select id="scope" aria-label="聖經範圍"></select></div></div></header>
+<div class="tools"><button data-m="all" aria-pressed="true">全部</button><button data-m="b">聖經</button><button data-m="d">辭典</button><button data-m="c">教理</button></div></div></header>
 <main id="m"></main>
 <footer>經文：思高聖經，版權屬思高聖經學會（Studium Biblicum O.F.M.）。釋義：思高聖經學會《聖經辭典》，由簡體自動轉為繁體。教理：《天主教教理》。引用前請核對原書。本檔僅供個人查經使用，請勿公開散布。</footer>
 <div id="tray"><div class="in"><span id="tn"></span><button class="go" id="cp">複製內容與出處</button><button id="cl">清除</button></div></div>
@@ -67,7 +67,7 @@ var CC=D.cat,CN={};CC.forEach(function(c,i){c.i=i;c.f=fold(c.x);c.fh=fold(c.h);C
 var ALT={'麻瘋':'癩病','麻風':'癩病','痲瘋':'癩病','痲瘋病':'癩病','麻瘋病':'癩病','隱多珥':'恩多爾','亞伯拉罕':'亞巴郎','亞伯蘭':'亞巴郎','以撒':'依撒格','雅各':'雅各伯','約瑟':'若瑟','挪亞':'諾厄','夏娃':'厄娃','該隱':'加音','亞伯':'亞伯爾','撒拉':'撒辣','利百加':'黎貝加','拉結':'辣黑耳','利亞':'肋阿','以掃':'厄撒烏','夏甲':'哈加爾','以實瑪利':'依市瑪耳','便雅憫':'本雅明','麥基洗德':'默基瑟德','迦南':'客納罕','伯特利':'貝特耳','示劍':'舍根','所多瑪':'索多瑪','蛾摩拉':'哈摩辣','摩西':'梅瑟','耶和華':'上主','神':'天主','上帝':'天主','大衛':'達味','所羅門':'撒羅滿','保羅':'保祿','彼得':'伯多祿','約翰':'若望','馬利亞':'瑪利亞','聖靈':'聖神','彌賽亞':'默西亞','巴別塔':'巴貝耳','割禮':'割損'};
 var ALF={};for(var k in ALT)ALF[fold(k)]=ALT[k];
 var mode='all',sel=[],limB=40,limD=20,limC=20;
-$('scope').innerHTML='<option value="">全部聖經</option><option value="O">舊約</option><option value="N">新約</option>'+B.filter(function(b){return b.c}).map(function(b){return'<option value="'+b.id+'">'+b.n+'</option>'}).join('');
+var scope='';
 var names=Object.keys(AB).sort(function(a,b){return b.length-a.length}).join('|');
 var vs='\\d+(?:\\s*[-~～–,，、.]\\s*\\d+(?![\\d]*[:：]))*';
 function parseRef(q){var m=q.replace(/\s+/g,'').match(new RegExp('^('+names+')(\\d+)(?:章|[:：]('+vs+')節?)?$'));if(!m)return null;var b=AB[m[1]];if(b.m===1&&!m[3]&&+m[2]>1)return{b:b,c:1,v:m[2]};return{b:b,c:+m[2],v:m[3]||''}}
@@ -84,23 +84,23 @@ function ccard(c){var p=c.x.split('\n'),i=0;terms.some(function(w){return p.some
 function ctext(c){return c.x.split('\n').map(function(p){return'<p>'+linkRefs(p)+'</p>'}).join('')}
 function cs(c){var i=-1;terms.some(function(w){i=c.f.indexOf(w);return i>=0});var s=i>90?i-40:0;return(s?'…':'')+mk(c.x.slice(s,s+150).replace(/\n/g,' '))+(c.x.length>s+150?'…':'')}
 function showC(i){var a=Math.max(0,i-3),b=Math.min(CC.length,i+4),h='',lh='';for(var j=a;j<b;j++){var c=CC[j];if(c.h!==lh){h+='<p class="en">'+esc(c.h)+'</p>';lh=c.h}h+='<div class="v'+(j===i?' hit':'')+'"><span class="ref">'+c.n+'</span>'+ctext(c)+'</div>'}$('dti').textContent='天主教教理 '+CC[a].n+' 至 '+CC[b-1].n;$('dbd').innerHTML='<div>'+(a>0?'<button class="lk" data-cc="'+Math.max(0,i-7)+'">往前</button>':'')+(b<CC.length?'<button class="lk" data-cc="'+Math.min(CC.length-1,i+7)+'">往後</button>':'')+'</div>'+h;if(!$('dlg').open)$('dlg').showModal();$('dlg').querySelector('.hit').scrollIntoView({block:'center'})}
-function go(q){$('q').value=q;limB=40;limD=20;limC=20;run()}
+function go(q){scope='';$('q').value=q;limB=40;limD=20;limC=20;run()}
 function home(){terms=[];cnt();$('m').innerHTML='<div class="cols one"><section><h2>試試這些</h2><div class="chips">'+['亞巴郎','盟約','祝福','夢','割損','原罪','創 12:1-3','教理 1030'].map(chip).join('')+'</div><p class="note">'+D.note+'</p><h2>怎麼查</h2><div class="card">兩個詞之間加空格，會找同時出現的經節，例如「亞巴郎 祝福」。<br>輸入簡體字或基督教譯名（如亞伯拉罕）也能查。<br>辭典和教理裡的章節可以點，直接看經文。<br>勾選經節或教理條目後，可一次複製內容與出處，貼到投影片。</div>'+(window.WEB?'<div class="chips"><button class="chip" id="reimp">重新匯入資料</button></div>':'')+'</section></div>'}
 function chip(x){return'<button class="chip" data-q="'+esc(x)+'">'+esc(x)+'</button>'}
 function run(){var q=$('q').value.trim();if(!q)return home();
  var cm=q.match(/^(?:天主教)?(?:教理|ccc)\s*(\d+)(?:\s*[-~～–]\s*(\d+))?$/i);cnt();if(cm){terms=[];var o=[];for(var z=+cm[1];z<=Math.min(+(cm[2]||cm[1]),+cm[1]+99);z++)if(CN[z])o.push(CN[z]);$('m').innerHTML='<div class="cols one"><section><h2>天主教教理<small>'+o.length+' 條</small></h2>'+(o.map(ccard).join('')||'<p class="note">教理的條號是 1 到 2865。</p>')+'</section></div>';return}
  var ref=parseRef(q);if(ref){terms=[];var c=CH[ref.b.id+ref.c];if(!c){$('m').innerHTML='<p class="note">'+miss(ref.b,ref.c)+'</p>';return}
   var hs=ref.v?c.filter(function(v){return inV(v,ref.v)}):c;$('m').innerHTML='<div class="cols one"><section><h2>'+ref.b.n+' 第 '+ref.c+' 章<small>'+hs.length+' 節</small></h2>'+(hs.map(card).join('')||'<p class="note">這一章沒有這一節。</p>')+'</section></div>';return}
- terms=fold(q).split(/\s+/).filter(Boolean);var sc=$('scope').value,h='',alt=ALF[fold(q)];
- var all=V.filter(function(v){return terms.every(function(w){return v.f.indexOf(w)>=0})&&(!sc||sc===v.b.id||sc===v.b.t)});
+ terms=fold(q).split(/\s+/).filter(Boolean);var sc=scope,h='',alt=ALF[fold(q)];
+ var all=V.filter(function(v){return terms.every(function(w){return v.f.indexOf(w)>=0})});
  var ds=[];D.dic.forEach(function(d){if(!terms.every(function(w){return d.ft.indexOf(w)>=0||d.fx.indexOf(w)>=0||d.fe.indexOf(w)>=0}))return;var r=0;terms.forEach(function(w){if(d.ft===w||d.ft.split(/[\[\]、\s]+/).indexOf(w)>=0)r+=200;else if(d.ft.indexOf(w)>=0)r+=100;else if(d.fe.indexOf(w)>=0)r+=60;r+=Math.min(40,d.fx.split(w).length-1)});d.r=r;ds.push(d)});ds.sort(function(a,b){return b.r-a.r});
  if(alt&&fold(alt)!==fold(q))h+='<p class="note">思高譯本多用「'+alt+'」。 <button class="r" data-q="'+alt+'">改查「'+alt+'」</button></p>';
- var by={};all.forEach(function(v){by[v.b.id]=(by[v.b.id]||0)+1});var ks=Object.keys(by);
+ var by={};all.forEach(function(v){by[v.b.id]=(by[v.b.id]||0)+1});var ks=Object.keys(by),tot=all.length;if(sc&&by[sc])all=all.filter(function(v){return v.b.id===sc});else sc=scope='';
  var cs_=[];CC.forEach(function(c){if(!terms.every(function(w){return c.f.indexOf(w)>=0||c.fh.indexOf(w)>=0}))return;var r=0;terms.forEach(function(w){if(c.fh.indexOf(w)>=0)r+=5;r+=Math.min(6,c.f.split(w).length-1)});c.r=r;cs_.push(c)});cs_.sort(function(a,b){return b.r-a.r||a.i-b.i});
- cnt(all.length,ds.length,cs_.length);var A=mode==='all';
+ cnt(tot,ds.length,cs_.length);var A=mode==='all';
  function sec(m,t,u,list,fn,lim,no,pre){var n=A?8:lim;return'<section><h2>'+t+'<small>'+list.length+' '+u+'</small></h2>'+(pre||'')+(list.slice(0,n).map(fn).join('')||'<p class="note">'+no+'</p>')+(list.length>n?(A?'<button class="chip" data-m="'+m+'">看全部 '+list.length+' '+u+'</button>':'<button class="chip" data-more="'+m+'">再顯示更多</button>'):'')+'</section>'}
- var pre=ks.length>1&&!A?'<div class="chips">'+ks.map(function(k){return'<button class="chip" data-s="'+k+'">'+BI[k].n+' '+by[k]+'</button>'}).join('')+'</div>':'';
- $('m').innerHTML=h+'<div class="cols'+(A?'':' one')+'">'+(A||mode==='b'?sec('b','聖經','節',all,card,limB,'經文裡沒有找到，可以換個詞，或把範圍改成「全部聖經」。',pre):'')+(A||mode==='d'?sec('d','聖經辭典','條',ds,dcard,limD,'辭典裡沒有找到，可以換個詞試試。'):'')+(A||mode==='c'?sec('c','天主教教理','條',cs_,ccard,limC,'教理裡沒有找到，可以換個詞試試。'):'')+'</div>'}
+ var pre=ks.length>1&&!A?'<div class="chips">'+ks.map(function(k){return'<button class="chip" data-s="'+k+'" aria-pressed="'+(k===sc)+'">'+BI[k].n+' '+by[k]+'</button>'}).join('')+'</div>':'';
+ $('m').innerHTML=h+'<div class="cols'+(A?'':' one')+'">'+(A||mode==='b'?sec('b','聖經','節',all,card,limB,'經文裡沒有找到，可以換個詞試試。',pre):'')+(A||mode==='d'?sec('d','聖經辭典','條',ds,dcard,limD,'辭典裡沒有找到，可以換個詞試試。'):'')+(A||mode==='c'?sec('c','天主教教理','條',cs_,ccard,limC,'教理裡沒有找到，可以換個詞試試。'):'')+'</div>'}
 function cnt(b,d,c){var n={b:['聖經',b],d:['辭典',d],c:['教理',c]};document.querySelectorAll('.tools [data-m]').forEach(function(x){var y=n[x.dataset.m];if(y)x.textContent=y[0]+(y[1]===undefined?'':' '+y[1])})}
 function miss(b,c){return c>b.m?b.n+'只有 '+b.m+' 章。':'這一版還沒有收錄'+b.n+'。'}
 var dl=$('dlg');if(!dl.showModal){dl.className='old';Object.defineProperty(dl,'open',{get:function(){return dl.hasAttribute('open')}});dl.showModal=function(){dl.setAttribute('open','')};dl.close=function(){dl.removeAttribute('open')}}
@@ -112,16 +112,15 @@ function copy(t,cb){function old(){var a=document.createElement('textarea');a.va
 document.addEventListener('click',function(e){var x=e.target.closest('[data-q],[data-r],[data-open],[data-more],[data-s],[data-m],[data-cc],[data-oc]');if(!x)return;var s=x.dataset;
  if(s.q)go(s.q);else if(s.r){var p=s.r.split('|');show(BI[p[0]],+p[1],p[2])}
  else if(s.more){if(s.more==='b')limB+=40;else if(s.more==='d')limD+=20;else limC+=20;run()}
- else if(s.s){$('scope').value=s.s;limB=40;run()}
- else if(s.m){mode=s.m;document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});run();window.scrollTo(0,0)}
+ else if(s.s){scope=scope===s.s?'':s.s;limB=40;run()}
+ else if(s.m){mode=s.m;scope='';document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});run();window.scrollTo(0,0)}
  else if(s.cc)showC(+s.cc)
  else if(s.oc){var c=CC[+s.oc],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=ctext(c);x.textContent='收合'}else{bd.innerHTML='<p>'+cs(c)+'</p>';x.textContent='展開全文'}}
  else if(s.open){var d=D.dic.filter(function(d){return d.id===s.open})[0],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=d.x.split('\n').map(function(p){return'<p>'+linkRefs(p)+'</p>'}).join('');x.textContent='收合'}else{bd.innerHTML='<p>'+snip(d)+'</p>';x.textContent='展開全文';x.parentNode.scrollIntoView({block:'center'})}}});
 document.addEventListener('change',function(e){if(e.target.dataset.k){var k=e.target.dataset.k,i=sel.indexOf(k);if(e.target.checked){if(i<0)sel.push(k)}else sel.splice(i,1);tray()}});
 $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[0]?a.slice(1)-b.slice(1):a[0]==='v'?-1:1}).map(function(k){if(k[0]==='c'){var c=CC[+k.slice(1)];return c.x+'（《天主教教理》'+c.n+'）'}var v=V[+k.slice(1)];return v.t+'（'+v.b.a[0]+' '+v.c+':'+v.l+'）'}).join('\n');copy(t,function(ok){$('cp').textContent=ok?'已複製':'複製失敗，請手動選取';setTimeout(function(){$('cp').textContent='複製內容與出處'},1800)})};
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
-$('f').onsubmit=function(e){e.preventDefault();limB=40;limD=20;limC=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('scope').onchange=function(){limB=40;run()};
-$('home').onclick=function(){go('')};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
+$('f').onsubmit=function(e){e.preventDefault();scope='';limB=40;limD=20;limC=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('home').onclick=function(){go('')};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 window.__t={V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home()}
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
