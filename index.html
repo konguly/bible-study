@@ -57,7 +57,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-fs]'
  if(a){var d=a.getBoundingClientRect().top-y;if(box)dl.scrollTop+=d;else if(window.pageYOffset>0)window.scrollBy(0,d)}})})();
 function boot(D){
 var B=D.books,F=D.fold,BI={},AB={};
-B.forEach(function(b,i){b.i=i;BI[b.id]=b;[b.n].concat(b.a).forEach(function(a){AB[a]=b})});
+B.forEach(function(b,i){b.i=i;BI[b.id]=b;[b.n].concat(b.a).forEach(function(a){AB[a]=b})});AB['若 一']=BI['1_John'];AB['若 二']=BI['2_John'];
 function $(s){return document.getElementById(s)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fold(s){var o='';for(var i=0;i<s.length;i++)o+=F[s[i]]||s[i];return o.toLowerCase()}
@@ -68,7 +68,7 @@ var SP={};/*SPACED*/["A Study in Hebrew Rhetoric","A.Mastai Ferretti","Aaron Ben
 function lat(s){return s.replace(/[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f'’.\-]*/g,function(w){return Object.prototype.hasOwnProperty.call(SP,w)?SP[w]:w}).replace(/\b([A-Z]|Dr|St|Mrs|Cfr|Card)\.(?=[A-Z][a-z])/g,'$1. ').replace(/([A-Za-z.\]])([,;])(?=[A-Za-z])/g,'$1$2 ').replace(/([A-Za-z.])\[(?=[A-Za-z])/g,'$1 [')}
 function nz(s){return s.replace(/[\s（）()\[\]【】、,，\/《》]/g,'')}
 D.dic.forEach(function(d){var m=d.x.match(/^([^\n]{1,60}?)\s*[（(]([A-Za-z][^\n（）()]{0,260}?)[）)]\s*/);if(m&&nz(m[1])===nz(d.t)&&d.x.length>m[0].length){d.x=d.x.slice(m[0].length);if(!d.e)d.e=m[2].replace(/,/g,', ')}});
-D.dic.forEach(function(d){d.x=lat(d.x);d.e=lat(d.e)});
+D.dic.forEach(function(d){d.x=lat(d.x).replace(/嶽(?=[》;；])/g,'岳');d.e=lat(d.e)});
 D.dic.forEach(function(d){d.ft=fold(d.t);d.fx=fold(d.x);d.fe=d.e.toLowerCase()});
 var CC=D.cat,CN={};CC.forEach(function(c,i){c.i=i;c.f=fold(c.x);c.fh=fold(c.h);CN[c.n]=c});
 var ALT={'麻瘋':'癩病','麻風':'癩病','痲瘋':'癩病','痲瘋病':'癩病','麻瘋病':'癩病','隱多珥':'恩多爾','亞伯拉罕':'亞巴郎','亞伯蘭':'亞巴郎','以撒':'依撒格','雅各':'雅各伯','約瑟':'若瑟','挪亞':'諾厄','夏娃':'厄娃','該隱':'加音','亞伯':'亞伯爾','撒拉':'撒辣','利百加':'黎貝加','拉結':'辣黑耳','利亞':'肋阿','以掃':'厄撒烏','夏甲':'哈加爾','以實瑪利':'依市瑪耳','便雅憫':'本雅明','麥基洗德':'默基瑟德','迦南':'客納罕','伯特利':'貝特耳','示劍':'舍根','所多瑪':'索多瑪','蛾摩拉':'哈摩辣','摩西':'梅瑟','耶和華':'上主','神':'天主','上帝':'天主','大衛':'達味','所羅門':'撒羅滿','保羅':'保祿','彼得':'伯多祿','約翰':'若望','馬利亞':'瑪利亞','聖靈':'聖神','彌賽亞':'默西亞','巴別塔':'巴貝耳','割禮':'割損'};
@@ -79,9 +79,45 @@ var names=Object.keys(AB).sort(function(a,b){return b.length-a.length}).join('|'
 var vs='\\d+(?:\\s*[-~～–,，、.]\\s*\\d+(?![\\d]*[:：]))*';
 function parseRef(q){var m=q.replace(/\s+/g,'').match(new RegExp('^('+names+')(\\d+)(?:章|[:：]('+vs+')節?)?$'));if(!m)return null;var b=AB[m[1]];if(b.m===1&&!m[3]&&+m[2]>1)return{b:b,c:1,v:m[2]};return{b:b,c:+m[2],v:m[3]||''}}
 function inV(v,s){if(!s)return false;if(s[0]==='補')return v.l===s;return s.split(/[,，、.]/).some(function(p){var a=p.split(/[-~～–]/);return v.s<=+(a[1]||a[0])&&v.e>=+a[0]})}
-function linkRefs(t){var last=null,o='',p=0,re=new RegExp('('+names+')?》?\\s?(\\d{1,3})(?:[:：]\\s?('+vs+')|章)','g'),m;
- while((m=re.exec(t))){var bk=m[1]?AB[m[1]]:(/[;；,，]\s*$/.test(t.slice(0,m.index))?last:null);if(!bk||+m[2]>bk.m||+m[2]<1)continue;last=bk;if(!bk.c)continue;
- o+=mk(t.slice(p,m.index))+'<button class="r" data-r="'+bk.id+'|'+m[2]+'|'+(m[3]||'')+'">'+m[0]+'</button>';p=m.index+m[0].length}return o+mk(t.slice(p))}
+var UNIT=/^\s?(?:[.．·%％\d]|年|歲|人|公|英|里|個|次|天|日|月|尺|隻|位|枚|座|世紀|萬|千|百|十|元|克|斤|時|分|度|倍|件|條|頁|號|名|種|公元|多|餘|[A-Za-z])/;
+var PRE=/(?:^|[\s（(\[;；,，、。：:《「『【—–\-～！？》」）)＝=]|見|在|按|如|及|和|與|於|是|從|自|比|據|即|至|參|閱|由|讀|將|照|看|以|對|到|指|且|或|因|而|惟|其|推|了|說|事)$/;
+var DEF={"16334":"John","17647":"Matthew","15767":"Isaiah","15813":"Acts","17580":"Luke","17783":"Sirach","16357":"Galatians","16586":"Mark","17322":"Philippians","15080":"Ephesians","18016":"Romans","15816":"Joel","15109":"Ezekiel","15150":"Genesis","16340":"Joshua","14993":"Isaiah","15012":"Matthew","15609":"Hebrews","15370":"Judges","15382":"Deuteronomy","15482":"Micah","16231":"Exodus","17267":"Genesis","17420":"James","15130":"Judith","17601":"Daniel","17854":"Proverbs","15726":"Amos","15725":"Amos","16406":"Genesis","16572":"Ecclesiastes","17841":"Hosea","15510":"Leviticus","16099":"Habakkuk","16238":"Jonah","16305":"Jeremiah","15167":"Baruch","16523":"Nahum","17672":"Malachi","15293":"Zechariah","15543":"Esther","17399":"Song_of_Songs","16089":"Haggai","16234":"Job","16413":"Colossians","17551":"Psalms","16337":"Revelation","15616":"Titus","15887":"Genesis","17269":"Genesis","16554":"Zephaniah","17345":"Wisdom","15196":"Numbers","15431":"Tobit","15245":"Exodus","15292":"Zechariah","15481":"Micah","17840":"Hosea","15143":"Revelation","14971":"Genesis","17742":"Tobit","16219":"Genesis","15542":"Esther","15985":"2_Samuel","15243":"Daniel"};
+var RX=new RegExp('(?:('+names+')(》?[ \u3000]?第?[ \u3000]?))?(\\d{1,3})(?!\\d)','g');
+var VX=new RegExp('^[ ]?[:：][ ]?('+vs+')');
+function linkRefs(t,def){t=String(t);var o='',p=0,m,last=null,kind='',end=-1;RX.lastIndex=0;
+ function put(s,e,b,c,v){o+=mk(t.slice(p,s))+'<button class="r" data-r="'+b.id+'|'+c+'|'+(v||'')+'">'+esc(t.slice(s,e))+'</button>';p=e;last=b;end=e}
+ while((m=RX.exec(t))){var s=m.index,e=s+m[0].length,n=+m[3],pre=t.slice(0,s),b=null,rest=t.slice(e),cv=VX.exec(rest),sep='';
+  if(m[1]){b=AB[m[1]];if(m[1]==='雅'&&n>5&&n<9)b=BI.Song_of_Songs;
+   if(m[1].length===1&&m[2].indexOf('》')>=0&&!/《$/.test(pre)){b=null}
+   if(m[1]==='約'&&/[新舊]$/.test(pre))b=null;
+   if(!b){kind='';last=null;continue}
+  }else{
+   if(/[A-Za-z\d.．:：]$/.test(pre)&&end!==s){continue}
+   sep=last&&end>=0?t.slice(end,s):'x';
+   var cont=/^章?[ ]?(?:[;；,，、]|[-–~～])[ ]?$/.test(sep);
+   if(cont)b=last;
+   else if(cv&&last&&/^(?:[;；,，、]?|兩處)\s?(?:和|及|與|見|參見|參閱|或|又|以及|又見|并|並)\s?$/.test(sep))b=last;
+   else if(cv&&def&&PRE.test(pre)&&!/》$/.test(pre))b=def;
+   if(!b)continue;
+  }
+  if(cv){var c=n,v=cv[1],e2=e+cv[0].length;
+   if(b.m===1&&c>1)continue;
+   if(c<1||c>b.m)continue;
+   var x=/^[ ]?[-–~～][ ]?(\d{1,3})[:：](\d{1,3})/.exec(t.slice(e2));
+   if(/^[ ]?[-–~～]/.test(sep)&&kind==='x')v='1-'+v.split(/\D/)[0]+(v.replace(/^\d+/,'').replace(/^[-–~～]/,','));
+   if(x&&+x[1]>c&&+x[1]<=b.m){v=v+'-999';kind='x'}else kind='v';
+   put(s,e2,b,c,v);RX.lastIndex=e2;continue}
+  /* 只有數字：章，或單章書的節 */
+  var z=/^[ ]?章/.test(rest),tail=rest.replace(/^(?:[ ]?[-–~～;；,，、][ ]?\d{1,3}(?![\d:：]))+/,'');
+  if(!z&&(UNIT.test(rest)||UNIT.test(tail)))continue;
+  if(m[1]){if(!z&&m[1].length===1&&!/[創詠歐蘇]/.test(m[1])&&!PRE.test(pre))continue}
+  else if(kind==='v'&&!/[;；]/.test(sep)&&!z)continue;
+  else if(kind==='v'&&!z&&!/^\s?[;；,，、)）等]/.test(rest))continue;
+  if(b.m===1){if(z&&n===1){put(s,e+1,b,1,'');kind='c'}else{if(n>25)continue;put(s,e,b,1,String(n));kind='c'}continue}
+  if(n<1||n>b.m||/^\s?節/.test(rest))continue;
+  var e3=z?e+rest.indexOf('章')+1:e,x2=/^[ ]?[-–~～][ ]?(\d{1,3})[:：](\d{1,3})/.exec(rest);
+  put(s,e3,b,n,'');kind=x2?'x':'c';RX.lastIndex=e3}
+ return o+mk(t.slice(p))}
 var terms=[];
 function mk(t){if(!terms.length)return esc(t);var f=fold(t),h=[];terms.forEach(function(w){var i=-1;while((i=f.indexOf(w,i+1))>=0)for(var j=0;j<w.length;j++)h[i+j]=1});var o='',on=false;for(var i=0;i<t.length;i++){if(!!h[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t[i])}return o+(on?'</mark>':'')}
 function card(v){return'<div class="card"><div class="row"><span class="ref">'+v.b.n+' '+v.c+':'+v.l+'</span><label class="pick"><input type="checkbox" data-k="v'+v.k+'"'+(sel.indexOf('v'+v.k)>=0?' checked':'')+'> 選取</label></div><p class="t">'+mk(v.t)+'</p><button class="lk" data-r="'+v.b.id+'|'+v.c+'|'+(v.l[0]==='補'?v.l:v.l.replace(/\D+/,'-'))+'">看前後文</button></div>'}
@@ -123,12 +159,12 @@ document.addEventListener('click',function(e){var x=e.target.closest('[data-q],[
  else if(s.m){mode=s.m;scope='';document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});run();window.scrollTo(0,0)}
  else if(s.cc)showC(+s.cc)
  else if(s.oc){var c=CC[+s.oc],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=ctext(c);x.textContent='收合'}else{bd.innerHTML='<p>'+cs(c)+'</p>';x.textContent='展開全文'}}
- else if(s.open){var d=D.dic.filter(function(d){return d.id===s.open})[0],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=d.x.split('\n').map(function(p){return'<p>'+linkRefs(p)+'</p>'}).join('');x.textContent='收合'}else{bd.innerHTML='<p>'+snip(d)+'</p>';x.textContent='展開全文';x.parentNode.scrollIntoView({block:'center'})}}});
+ else if(s.open){var d=D.dic.filter(function(d){return d.id===s.open})[0],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=d.x.split('\n').map(function(p){return'<p>'+linkRefs(p,BI[DEF[d.id]])+'</p>'}).join('');x.textContent='收合'}else{bd.innerHTML='<p>'+snip(d)+'</p>';x.textContent='展開全文';x.parentNode.scrollIntoView({block:'center'})}}});
 document.addEventListener('change',function(e){if(e.target.dataset.k){var k=e.target.dataset.k,i=sel.indexOf(k);if(e.target.checked){if(i<0)sel.push(k)}else sel.splice(i,1);tray()}});
 $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[0]?a.slice(1)-b.slice(1):a[0]==='v'?-1:1}).map(function(k){if(k[0]==='c'){var c=CC[+k.slice(1)];return c.x+'（《天主教教理》'+c.n+'）'}var v=V[+k.slice(1)];return v.t+'（'+v.b.a[0]+' '+v.c+':'+v.l+'）'}).join('\n');copy(t,function(ok){$('cp').textContent=ok?'已複製':'複製失敗，請手動選取';setTimeout(function(){$('cp').textContent='複製內容與出處'},1800)})};
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
 $('f').onsubmit=function(e){e.preventDefault();scope='';limB=40;limD=20;limC=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('home').onclick=function(){go('')};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
-window.__t={V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home()}
+window.__t={DEF:DEF,V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home()}
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function db(cb,fail){var r=indexedDB.open('bible-study',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){cb(r.result)};r.onerror=fail}
