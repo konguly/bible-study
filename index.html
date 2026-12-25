@@ -40,7 +40,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 dialog.old{display:none;position:fixed;left:3vw;right:3vw;top:7vh;margin:auto;overflow:auto;z-index:9;box-shadow:0 0 0 100vmax #0009}dialog.old[open]{display:block}dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);width:min(760px,94vw);max-height:86vh;padding:0}dialog::backdrop{background:#0009}
 .dh{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}.db{padding:12px 20px 24px}
 footer{max-width:1400px;margin:auto;padding:0 16px 100px;color:var(--mute);font-size:13px}
-.tw{overflow-x:auto;margin:10px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:normal}.tw th{font-weight:700}.tw button.r{white-space:nowrap}hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hidden}#dbd{overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin:10px 0}.tw table{border-collapse:collapse;width:100%}.tw th,.tw td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:normal}.tw th{font-weight:700}.tw button.r{white-space:nowrap}.pl{cursor:pointer;border-bottom:1.5px dotted var(--link);-webkit-touch-callout:none}.pl:hover{color:var(--link)}
+#mdlg{width:min(1100px,96vw);max-height:none;height:90vh;overflow:hidden;padding:0;z-index:10}#mdlg[open]{display:flex;flex-direction:column}.mh{padding:12px 14px 10px;border-bottom:1px solid var(--line);flex:none}.mh .a{display:flex;justify-content:space-between;align-items:center;gap:10px}.mh .a strong{font-size:18px}.mh button{font-size:15px}.mt{display:flex;gap:8px;overflow-x:auto;margin-top:8px}.mt button{flex:none;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}.mt button[aria-pressed=true]{background:#1f2f4d;color:#fff;border-color:#1f2f4d}
+#mn{font-size:13px;color:var(--mute);margin:6px 0 0;line-height:1.5}#mv{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#cfe6e6;position:relative;touch-action:pan-x pan-y}#mi{position:relative}#mi img{display:block;width:100%;height:100%;-webkit-user-drag:none}
+.mk{position:absolute;border:3px solid #d3141b;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 5px #d3141b40;pointer-events:none}.mz{display:flex;gap:6px;flex:none;align-items:center}.mz button{min-width:42px;height:36px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hidden}#dbd{overflow-wrap:anywhere}
 </style></head><body>
 <header><div class="in"><div class="top"><h1><button id="home">聖經查經平台</button></h1><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span></div>
 <form id="f"><input id="q" type="search" autocomplete="off" placeholder="關鍵字、創 12:1-3、教理 1030" aria-label="輸入關鍵字或章節"><button>查詢</button></form>
@@ -48,6 +52,7 @@ footer{max-width:1400px;margin:auto;padding:0 16px 100px;color:var(--mute);font-
 <main id="m"></main>
 <footer>經文：《思高聖經》，版權屬思高聖經學會（Studium Biblicum O.F.M.）。釋義：思高聖經學會《聖經辭典》，由簡體自動轉為繁體。教理：《天主教教理》。法典：《天主教法典》，台灣地區主教團秘書處天主教法典編譯組編譯；標示「舊版」的條文已修訂。引用前請核對原書。本檔僅供個人查經使用，請勿公開散布。</footer>
 <div id="tray"><div class="in"><span id="tn"></span><button class="go" id="cp">複製內容與出處</button><button id="cl">清除</button></div></div>
+<dialog id="mdlg" aria-labelledby="mti"><div class="mh"><div class="a"><strong id="mti"></strong><span class="mz"><button type="button" id="mo" aria-label="縮小地圖">－</button><button type="button" id="mp" aria-label="放大地圖">＋</button><button type="button" id="mx" style="border:0;color:var(--link)">關閉</button></span></div><div class="mt" id="mt"></div><p id="mn"></p></div><div id="mv"><div id="mi"></div></div></dialog>
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
@@ -176,7 +181,28 @@ var o='',p=0,m,last=null,kind='',end=-1;RX.lastIndex=0;
  return o+gap(p,t.length)}
 var terms=[];
 function mk(t){if(!terms.length)return esc(t);var f=fold(t),h=[];terms.forEach(function(w){var i=-1;while((i=f.indexOf(w,i+1))>=0)for(var j=0;j<w.length;j++)h[i+j]=1});var o='',on=false;for(var i=0;i<t.length;i++){if(!!h[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t[i])}return o+(on?'</mark>':'')}
-function card(v){return'<div class="card"><div class="row"><span class="ref">'+v.b.n+' '+v.c+':'+v.l+'</span><label class="pick"><input type="checkbox" data-k="v'+v.k+'"'+(sel.indexOf('v'+v.k)>=0?' checked':'')+'> 選取</label></div><p class="t">'+mk(v.t)+'</p><button class="lk" data-r="'+v.b.id+'|'+v.c+'|'+(v.l[0]==='補'?v.l:v.l.replace(/\D+/,'-'))+'">看前後文</button></div>'}
+/* 地名：點了看地圖。地圖與地名表都在另外匯入的檔裡，沒有就不顯示 */
+var MP=window.MAPS||null,MF={},MB={};if(MP){Object.keys(MP.P).concat(MP.BK).forEach(function(w){var c=w.charAt(0);(MF[c]=MF[c]||[]).push(w)});for(var _c in MF)MF[_c].sort(function(a,b){return b.length-a.length});MP.BK.forEach(function(w){MB[w]=1})}
+function vt(t,bid,plain){var f=plain?esc:mk;if(!MP)return f(t);var o='',p=0,i=0;
+ while(i<t.length){var L=MF[t.charAt(i)],w='';if(L)for(var j=0;j<L.length;j++)if(t.substr(i,L[j].length)===L[j]){w=L[j];break}
+  if(!w){i++;continue}
+  var only=MP.O[w];if(!MB[w]&&(!only||only.indexOf(bid)>=0)&&(/人$/.test(w)||t.charAt(i+w.length)!=='人')){o+=f(t.slice(p,i))+'<span class="pl" role="button" tabindex="0" data-pl="'+w+'" data-bk="'+bid+'">'+f(w)+'</span>';p=i+w.length}
+  i+=w.length}
+ return p?o+f(t.slice(p)):f(t)}
+var mS={},mZ=1;
+function mOrder(w,bid){var a=Object.keys(MP.P[w]),pf=MP.pf[bid]||[];return a.sort(function(x,y){var i=pf.indexOf(x),j=pf.indexOf(y);return(i<0?99:i)-(j<0?99:j)||x-y})}
+function mShow(w,bid){var L=mOrder(w,bid);mS={w:w,L:L};$('mti').textContent=w;$('mt').innerHTML=L.map(function(n){return'<button type="button" data-mp="'+n+'">'+esc(MP.maps[n].t)+'</button>'}).join('');if(!$('mdlg').open)$('mdlg').showModal();mPick(L[0])}
+function mPick(n){var m=MP.maps[n],B=MP.P[mS.w][n],l=MP.LB[mS.w],q=B.some(function(b){return b[4]});mS.n=n;$('mt').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mp===n)});
+ $('mn').textContent=[m.t+(m.y?'（'+m.y+'）':''),l?'圖上寫作「'+l+'」':'',B.length>1?'圖上標了 '+B.length+' 處':'',q?'圖上有「？」，表示位置還不確定':''].filter(Boolean).join('。')+'。';mS.k=0;if(B.length>1)$('mn').insertAdjacentHTML('beforeend',' <button type="button" class="lk" id="mk" style="margin:0;padding:2px 4px">看另一處</button>');
+ $('mi').innerHTML='<p style="padding:20px;margin:0;color:#234">地圖讀取中…</p>';$('mi').style.width=$('mi').style.height='';
+ window.getMap(n,function(src){if(mS.n!==n)return;if(!src){$('mi').innerHTML='<p style="padding:20px;margin:0;color:#234">地圖讀不到，請重新匯入「聖經查經地圖.json」。</p>';return}
+  $('mi').innerHTML='<img alt="'+esc(m.t)+'">'+B.map(function(b){var g=9;return'<span class="mk" style="left:'+(b[0]-g)/m.w*100+'%;top:'+(b[1]-g)/m.h*100+'%;width:'+(b[2]-b[0]+2*g)/m.w*100+'%;height:'+(b[3]-b[1]+2*g)/m.h*100+'%"></span>'}).join('');$('mi').firstChild.src=src;
+  var v=$('mv'),fit=Math.min(v.clientWidth/m.w,v.clientHeight/m.h),b=B[0],big=Math.max(b[2]-b[0],b[3]-b[1]);mS.min=Math.min(fit,1);mS.max=2;
+  mZ=Math.max(mS.min,Math.min(v.clientWidth<700?.62:.75,v.clientWidth*.75/big,v.clientHeight*.75/big));mSize();mC((b[0]+b[2])/2,(b[1]+b[3])/2)})}
+function mSize(){var m=MP.maps[mS.n];$('mi').style.width=m.w*mZ+'px';$('mi').style.height=m.h*mZ+'px'}
+function mC(x,y){var v=$('mv');v.scrollLeft=x*mZ-v.clientWidth/2;v.scrollTop=y*mZ-v.clientHeight/2}
+function mZoom(z,cx,cy){var v=$('mv');if(cx===undefined){cx=v.clientWidth/2;cy=v.clientHeight/2}var x=(v.scrollLeft+cx)/mZ,y=(v.scrollTop+cy)/mZ;mZ=Math.max(mS.min,Math.min(mS.max,z));mSize();v.scrollLeft=x*mZ-cx;v.scrollTop=y*mZ-cy}
+function card(v){return'<div class="card"><div class="row"><span class="ref">'+v.b.n+' '+v.c+':'+v.l+'</span><label class="pick"><input type="checkbox" data-k="v'+v.k+'"'+(sel.indexOf('v'+v.k)>=0?' checked':'')+'> 選取</label></div><p class="t">'+vt(v.t,v.b.id)+'</p><button class="lk" data-r="'+v.b.id+'|'+v.c+'|'+(v.l[0]==='補'?v.l:v.l.replace(/\D+/,'-'))+'">看前後文</button></div>'}
 function snip(d){var i=-1;terms.some(function(w){i=d.fx.indexOf(w);return i>=0});var s=Math.max(0,i-40);if(d.r>=50||i<0)s=0;return(s?'…':'')+mk(d.x.slice(s,s+130).replace(/[\n|]+/g,' '))+(d.x.length>s+130?'…':'')}
 function dcard(d){return'<div class="card" data-d="'+d.id+'"><span class="dt">'+mk(d.t)+'</span> <span class="en">'+esc(d.e)+'</span><div class="body">'+(d.x.length<=130?dtext(d)+'</div>':'<p>'+snip(d)+'</p></div><button class="lk" data-open="'+d.id+'">展開全文</button>')+'</div>'}
 function dtext(d,c){var tb=0;return d.x.split('\n').map(function(p){var o='';if(p.charAt(0)==='|'){var g=tb?'td':'th';o=(tb?'':'<div class="tw"><table>')+'<tr>'+p.slice(1).split('|').map(function(x){return'<'+g+'>'+linkRefs(x,undefined,d.id)+'</'+g+'>'}).join('')+'</tr>';tb=1;return o}if(tb){o='</table></div>';tb=0}return o+(/^_{8}\s*$/.test(p)?'<hr>':'<p'+(c||'')+'>'+linkRefs(p,BI[DEF[d.id]],d.id)+'</p>')}).join('')+(tb?'</table></div>':'')}
@@ -204,7 +230,7 @@ function browse(){terms=[];cnt();var p=br[mode].split('|'),h='';
   if(!b){h=[['O','舊約'],['N','新約']].map(function(t){var L=B.filter(function(b){return b.t===t[0]&&b.c});return'<h2>'+t[1]+'<small>'+L.length+' 卷</small></h2><div class="chips">'+L.map(function(b){return bb(b.id,b.n)}).join('')+'</div>'}).join('')}
   else if(!c){h=nav('','書卷')+'<h2>'+b.n+'<small>'+b.m+' 章</small></h2><div class="chips num">';for(var i=1;i<=b.m;i++)h+=bb(b.id+'|'+i,i);h+='</div>'}
   else{var pb=B[b.i-1],nb=B[b.i+1],P=c>1?[b.id+'|'+(c-1),'上一章']:pb?[pb.id+'|'+pb.m,'上一卷']:['',''],N=c<b.m?[b.id+'|'+(c+1),'下一章']:nb?[nb.id+'|1','下一卷']:['',''],n=nav(b.m>1?b.id:'',b.m>1?b.n:'書卷',P[0],P[1],N[0],N[1]);
-   h=n+'<h2>'+b.n+' 第 '+c+' 章</h2><div class="card rd">'+CH[b.id+c].map(function(x){return'<p class="t v"><sup>'+x.l+'</sup>'+esc(x.t)+'</p>'}).join('')+'</div>'+n}}
+   h=n+'<h2>'+b.n+' 第 '+c+' 章</h2><div class="card rd">'+CH[b.id+c].map(function(x){return'<p class="t v"><sup>'+x.l+'</sup>'+vt(x.t,b.id,1)+'</p>'}).join('')+'</div>'+n}}
  else if(mode==='d'){
   if(!br.d)h='<h2>依筆畫查<small>'+D.dic.length+' 條</small></h2><div class="chips">'+ST.map(function(s,i){return bb('s'+i,s[1])}).join('')+'</div>';
   else if(p[0][0]==='s'){var k=+p[0].slice(1),L=D.dic.filter(function(d){return stk(d.id)===k});h=nav('','筆畫')+'<h2>'+ST[k][1]+'<small>'+L.length+' 條</small></h2><div class="chips">'+L.map(function(d){return bb(d.id,esc(d.t))}).join('')+'</div>'}
@@ -223,7 +249,7 @@ function lbrowse(){var h='';if(!LA.length)return needL();
  return h}
 function needL(){return'<h2>天主教法典</h2><p class="note">這台裝置裡的資料還是舊的，沒有法典。請回首頁按「重新匯入資料」，選新的「聖經查經資料.json」。</p>'}
 function go(q){scope='';$('q').value=q;limB=40;limD=20;limC=20;limL=20;run()}
-function home(){terms=[];cnt();$('m').innerHTML='<div class="cols one"><section><h2>試試這些</h2><div class="chips">'+['天主','耶穌','聖神','救恩','智慧','寬恕','祈禱','信德','若 13:34-35','教理 1602'].map(chip).join('')+'</div>'+(LA.length?'':'<p class="note">有新內容：《天主教法典》。請按下面的「重新匯入資料」，選新的「聖經查經資料.json」。</p>')+'<p class="note">'+D.note+'</p><h2>怎麼查</h2><div class="card">不輸入關鍵字，直接按上面的「聖經」「辭典」「教理」「法典」，可以翻閱全文。<br>兩個詞之間加空格，會找同時出現的經節，例如「亞巴郎 祝福」。<br>輸入簡體字或基督教譯名（如亞伯拉罕）也能查。<br>辭典和教理裡的章節、辭典的「見某某」都可以點，直接看內容。<br>輸入「法典 1055」或「辭典 1711」（書上的號碼），直接看那一條。<br>勾選經節、教理或法典條目後，可一次複製內容與出處，貼到投影片。</div>'+(window.WEB?'<div class="chips"><button class="chip" id="reimp">重新匯入資料</button></div>':'')+'</section></div>'}
+function home(){terms=[];cnt();$('m').innerHTML='<div class="cols one"><section><h2>試試這些</h2><div class="chips">'+['天主','耶穌','聖神','救恩','智慧','寬恕','祈禱','信德','若 13:34-35','教理 1602'].map(chip).join('')+'</div>'+(window.WEB&&!MP?'<div class="card">讀經時可以點地名看地圖。請先匯入「聖經查經地圖.json」，匯入一次就好。<br><button class="chip" id="reimp" style="margin-top:8px">匯入地圖</button></div>':'')+(LA.length?'':'<p class="note">有新內容：《天主教法典》。請按下面的「重新匯入資料」，選新的「聖經查經資料.json」。</p>')+'<p class="note">'+D.note+'</p><h2>怎麼查</h2><div class="card">不輸入關鍵字，直接按上面的「聖經」「辭典」「教理」「法典」，可以翻閱全文。<br>兩個詞之間加空格，會找同時出現的經節，例如「亞巴郎 祝福」。<br>輸入簡體字或基督教譯名（如亞伯拉罕）也能查。<br>辭典和教理裡的章節、辭典的「見某某」都可以點，直接看內容。<br>輸入「法典 1055」或「辭典 1711」（書上的號碼），直接看那一條。<br>勾選經節、教理或法典條目後，可一次複製內容與出處，貼到投影片。</div>'+(window.WEB?'<div class="chips"><button class="chip" id="reimp">重新匯入資料</button></div>':'')+'</section></div>'}
 function chip(x){return'<button class="chip" data-q="'+esc(x)+'">'+esc(x)+'</button>'}
 function run(){var q=$('q').value.trim();if(!q)return mode==='all'?home():browse();
  var cm=q.match(/^(?:天主教)?(?:教理|ccc)\s*(\d+)(?:\s*[-~～–]\s*(\d+))?$/i);cnt();if(cm){terms=[];var o=[];for(var z=+cm[1];z<=Math.min(+(cm[2]||cm[1]),+cm[1]+99);z++)if(CN[z])o.push(CN[z]);$('m').innerHTML='<div class="cols one"><section><h2>天主教教理<small>'+o.length+' 條</small></h2>'+(o.map(ccard).join('')||'<p class="note">教理的條號是 1 到 2865。</p>')+'</section></div>';return}
@@ -244,9 +270,16 @@ function run(){var q=$('q').value.trim();if(!q)return mode==='all'?home():browse
  $('m').innerHTML=h+'<div class="cols'+(A?'':' one')+'">'+(A||mode==='b'?sec('b','聖經','節',all,card,limB,'經文裡沒有找到，可以換個詞試試。',pre):'')+(A||mode==='d'?sec('d','聖經辭典','條',ds,dcard,limD,'辭典裡沒有找到，可以換個詞試試。'):'')+(A||mode==='c'?sec('c','天主教教理','條',cs_,ccard,limC,'教理裡沒有找到，可以換個詞試試。'):'')+(A&&LA.length||mode==='l'?(LA.length?sec('l','天主教法典','條',ls,lcard,limL,'法典裡沒有找到，可以換個詞試試。'):'<section>'+needL()+'</section>'):'')+'</div>'}
 function cnt(b,d,c,l){var n={b:['聖經',b],d:['辭典',d],c:['教理',c],l:['法典',l]};document.querySelectorAll('.tools [data-m]').forEach(function(x){var y=n[x.dataset.m];if(y)x.innerHTML=y[0]+(y[1]===undefined?'':' <span class="n">'+y[1]+'</span>')})}
 function miss(b,c){return c>b.m?b.n+'只有 '+b.m+' 章。':'這一版還沒有收錄'+b.n+'。'}
-var dl=$('dlg');if(!dl.showModal){dl.className='old';Object.defineProperty(dl,'open',{get:function(){return dl.hasAttribute('open')}});dl.showModal=function(){dl.setAttribute('open','')};dl.close=function(){dl.removeAttribute('open')}}
+[$('dlg'),$('mdlg')].forEach(function(dl){if(!dl.showModal){dl.className='old';Object.defineProperty(dl,'open',{get:function(){return dl.hasAttribute('open')}});dl.showModal=function(){dl.setAttribute('open','')};dl.close=function(){dl.removeAttribute('open')}}});
+$('mx').onclick=function(){$('mdlg').close();$('mi').innerHTML=''};$('mo').onclick=function(){mZoom(mZ/1.35)};$('mp').onclick=function(){mZoom(mZ*1.35)};
+$('mdlg').addEventListener('click',function(e){var b=e.target.closest('[data-mp]');if(b)mPick(b.dataset.mp);else if(e.target.id==='mk'){var B=MP.P[mS.w][mS.n];mS.k=(mS.k+1)%B.length;b=B[mS.k];mC((b[0]+b[2])/2,(b[1]+b[3])/2)}else if(e.target===this)$('mx').onclick()});
+(function(v){var d0=0,z0=1,md=null;function ds(e){return Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY)}
+ v.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=ds(e);z0=mZ}},{passive:true});v.addEventListener('touchmove',function(e){if(e.touches.length!==2||!d0)return;e.preventDefault();var r=v.getBoundingClientRect();mZoom(z0*ds(e)/d0,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)},{passive:false});v.addEventListener('touchend',function(e){if(e.touches.length<2)d0=0});
+ v.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();var r=v.getBoundingClientRect();mZoom(mZ*(e.deltaY<0?1.12:.89),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ v.addEventListener('mousedown',function(e){if(e.button)return;md=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop];e.preventDefault()});window.addEventListener('mousemove',function(e){if(md){v.scrollLeft=md[2]-e.clientX+md[0];v.scrollTop=md[3]-e.clientY+md[1]}});window.addEventListener('mouseup',function(){md=null})})($('mv'));
+document.addEventListener('click',function(e){var x=e.target.closest('[data-pl]');if(x)mShow(x.dataset.pl,x.dataset.bk)});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.pl){e.preventDefault();mShow(e.target.dataset.pl,e.target.dataset.bk)}});
 function show(b,c,v){var ch=CH[b.id+c];$('dti').textContent=b.n+' 第 '+c+' 章';
- $('dbd').innerHTML=ch?'<div>'+(c>1?'<button class="lk" data-r="'+b.id+'|'+(c-1)+'|">上一章</button>':'')+(c<b.m?'<button class="lk" data-r="'+b.id+'|'+(+c+1)+'|">下一章</button>':'')+'</div>'+ch.map(function(x){return'<p class="t v'+(inV(x,v)?' hit':'')+'"><sup>'+x.l+'</sup>'+mk(x.t)+'</p>'}).join(''):'<p>'+miss(b,c)+'</p>';
+ $('dbd').innerHTML=ch?'<div>'+(c>1?'<button class="lk" data-r="'+b.id+'|'+(c-1)+'|">上一章</button>':'')+(c<b.m?'<button class="lk" data-r="'+b.id+'|'+(+c+1)+'|">下一章</button>':'')+'</div>'+ch.map(function(x){return'<p class="t v'+(inV(x,v)?' hit':'')+'"><sup>'+x.l+'</sup>'+vt(x.t,b.id)+'</p>'}).join(''):'<p>'+miss(b,c)+'</p>';
  if(!$('dlg').open)$('dlg').showModal();var h=$('dbd').querySelector('.hit');$('dlg').scrollTop=0;if(h)h.scrollIntoView({block:'center'})}
 function tray(){$('tray').style.display=sel.length?'block':'none';$('tn').textContent='已選 '+sel.length+' 則'}
 function copy(t,cb){function old(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();var ok=document.execCommand('copy');a.remove();cb(ok)}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(function(){cb(true)},old);else old()}
@@ -271,22 +304,26 @@ window.__t={def:function(i){return BI[DEF[i]]},NI:NI,dspans:dspans,LA:LA,LT:LT,D
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
 function db(cb,fail){var r=indexedDB.open('bible-study',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){cb(r.result)};r.onerror=fail}
-function load(cb,fail){db(function(d){var q=d.transaction('kv').objectStore('kv').get('data');q.onsuccess=function(){cb(q.result)};q.onerror=fail},fail)}
+function load(cb,fail,k){db(function(d){var q=d.transaction('kv').objectStore('kv').get(k||'data');q.onsuccess=function(){cb(q.result)};q.onerror=fail},fail)}
 function save(t,cb,fail){db(function(d){var x=d.transaction('kv','readwrite');x.objectStore('kv').put(t,'data');x.oncomplete=cb;x.onerror=x.onabort=fail},fail)}
+function saveMaps(d,cb,fail){db(function(b){var x=b.transaction('kv','readwrite'),s=x.objectStore('kv');s.put(d.idx,'mapidx');for(var k in d.img)s.put(d.img[k],'map'+k);x.oncomplete=cb;x.onerror=x.onabort=fail},fail)}
+window.getMap=function(n,cb){load(cb,function(){cb('')},'map'+n)};
 function hide(v){document.querySelector('#f').style.display=document.querySelector('.tools').style.display=v?'none':''}
 function msg(t){document.getElementById('im').textContent=t}
 function screen(back){hide(true);
  m.innerHTML='<div class="cols one"><section>'+(ios&&!app?'<h2>先放到桌面</h2><div class="card">1. 按 Safari 的「分享」按鈕（方框加向上箭頭）。<br>2. 往下找「加入主畫面」，再按「加入」。<br>3. 回到桌面，從「查經平台」圖示打開，再匯入資料。<br><br>請從桌面圖示打開後再匯入，在這裡匯入的資料不會帶過去。</div>':'')+
- '<h2>匯入資料</h2><div class="card">選擇「聖經查經資料.json」。資料只存在這台裝置裡，不會上傳。匯入一次後，沒有網路也能查。<p style="margin:14px 0 4px"><label class="chip" style="display:inline-block;background:#a8272d;color:#fff;border:0;padding:10px 22px;font-weight:700">匯入資料<input id="file" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label></p><p id="im" class="en" role="status" style="margin:6px 0 0"></p></div>'+(back?'<button class="chip" id="bk">回到查詢</button>':'')+'</section></div>';
+ '<h2>匯入資料</h2><div class="card">'+(back?'選擇「聖經查經地圖.json」（地圖）或「聖經查經資料.json」（經文、辭典等）。':'選擇「聖經查經資料.json」。')+'資料只存在這台裝置裡，不會上傳。匯入一次後，沒有網路也能查。<p style="margin:14px 0 4px"><label class="chip" style="display:inline-block;background:#a8272d;color:#fff;border:0;padding:10px 22px;font-weight:700">匯入資料<input id="file" type="file" style="position:absolute;width:1px;height:1px;opacity:0"></label></p><p id="im" class="en" role="status" style="margin:6px 0 0"></p></div>'+(back?'<button class="chip" id="bk">回到查詢</button>':'')+'</section></div>';
  if(back)document.getElementById('bk').onclick=function(){location.reload()};
  document.getElementById('file').onchange=function(){var f=this.files[0];if(!f)return;msg('讀取中，請稍等…');var r=new FileReader();
   r.onerror=function(){msg('檔案讀不到。請先把它下載到「檔案」，再選一次。')};
   r.onload=function(){var t=r.result,d;try{d=JSON.parse(t)}catch(e){}
+   function bad(){msg('儲存失敗，可能是手機空間不足。請清出一些空間再試。')}
+   if(d&&d.maptype){if(!back){msg('請先匯入「聖經查經資料.json」，再匯入地圖。');return}msg('儲存地圖中…');saveMaps(d,function(){location.reload()},bad);return}
    if(!d||!d.books||!d.dic||!d.cat||!d.fold){msg('這不是查經資料檔。請選「聖經查經資料.json」。');return}
-   msg('儲存中…');save(t,function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();location.reload()},function(){msg('儲存失敗，可能是手機空間不足。請清出一些空間再試。')})};
+   msg('儲存中…');save(t,function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();location.reload()},bad)};
   r.readAsText(f)}}
 document.addEventListener('click',function(e){if(e.target.id==='reimp')screen(true)});
-load(function(t){if(!t)return screen();var d;try{d=JSON.parse(t)}catch(e){return screen()}boot(d)},function(){screen()});
+load(function(t){if(!t)return screen();var d;try{d=JSON.parse(t)}catch(e){return screen()}load(function(x){window.MAPS=x||null;boot(d)},function(){boot(d)},'mapidx')},function(){screen()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(!v)return;var o=localStorage.getItem('bs-ver');localStorage.setItem('bs-ver',v);if(o&&o!==v&&!document.getElementById('q').value)location.reload()}).catch(function(){});
 })();
