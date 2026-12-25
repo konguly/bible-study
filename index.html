@@ -162,6 +162,8 @@ var o='',p=0,m,last=null,kind='',end=-1;RX.lastIndex=0;
    if(x&&+x[1]>c&&+x[1]<=b.m){v=v+'-999';kind='x'}else kind='v';
    put(s,e2,b,c,v);RX.lastIndex=e2;continue}
   /* 只有數字：章，或單章書的節 */
+  var cr=/^[ ]?[-–~～至][ ]?(\d{1,3})[ ]?章/.exec(rest);
+  if(cr&&b.m>1&&n>=1&&+cr[1]>n&&+cr[1]<=b.m){put(s,e+cr[0].length,b,n,'');kind='c';RX.lastIndex=p;continue}
   var z=/^[ ]?章/.test(rest),tail=rest.replace(/^(?:[ ]?[-–~～;；,，、][ ]?\d{1,3}(?![\d:：]))+/,'');
   if(!z&&(UNIT.test(rest)||UNIT.test(tail)))continue;
   if(m[1]){if(!z&&m[1].length===1&&!/[創詠歐蘇]/.test(m[1])&&!PRE.test(pre))continue}
@@ -207,7 +209,7 @@ function browse(){terms=[];cnt();var p=br[mode].split('|'),h='';
   if(!br.d)h='<h2>依筆畫查<small>'+D.dic.length+' 條</small></h2><div class="chips">'+ST.map(function(s,i){return bb('s'+i,s[1])}).join('')+'</div>';
   else if(p[0][0]==='s'){var k=+p[0].slice(1),L=D.dic.filter(function(d){return stk(d.id)===k});h=nav('','筆畫')+'<h2>'+ST[k][1]+'<small>'+L.length+' 條</small></h2><div class="chips">'+L.map(function(d){return bb(d.id,esc(d.t))}).join('')+'</div>'}
   else{var i=DI[p[0]],d=D.dic[i],q=D.dic[i-1],x=D.dic[i+1],n=nav('s'+stk(d.id),ST[stk(d.id)][1],q?q.id:'','上一條',x?x.id:'','下一條');
-   h=n+'<div class="card rd"><span class="dt">'+esc(d.t)+'</span> <span class="en">'+esc(d.e)+'</span><div class="body">'+d.x.split('\n').map(function(t){return'<p class="v">'+linkRefs(t,BI[DEF[d.id]],d.id)+'</p>'}).join('')+'</div></div>'+n}}
+   h=n+'<div class="card rd"><span class="dt">'+esc(d.t)+'</span> <span class="en">'+esc(d.e)+'</span><div class="body">'+dtext(d,' class="v"')+'</div></div>'+n}}
  else if(mode==='l')h=lbrowse();
  else{
   if(!br.c){var last='';h='<h2>天主教教理<small>'+CC.length+' 條</small></h2>';TOC.forEach(function(t,i){var a=t[1].split(' - '),g=a.length>1||/^卷/.test(a[0])?a[0]:'';if(g!==last){h+='<h3>'+esc(g)+'</h3>';last=g}h+='<button class="ln" data-br="'+i+'"><span>'+esc(g&&a.length>1?a.slice(1).join('　'):a[0])+'</span><span class="en">'+t[0].replace('-','–')+'</span></button>'})}
@@ -260,7 +262,7 @@ document.addEventListener('click',function(e){var x=e.target.closest('[data-q],[
  else if(s.dl)showD(s.dl)
  else if(s.ol){var c=LA[+s.ol],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=ltext(c);x.textContent='收合'}else{bd.innerHTML='<p>'+cs(c)+'</p>';x.textContent='展開全文'}}
  else if(s.oc){var c=CC[+s.oc],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=ctext(c);x.textContent='收合'}else{bd.innerHTML='<p>'+cs(c)+'</p>';x.textContent='展開全文'}}
- else if(s.open){var d=D.dic.filter(function(d){return d.id===s.open})[0],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=d.x.split('\n').map(function(p){return'<p>'+linkRefs(p,BI[DEF[d.id]],d.id)+'</p>'}).join('');x.textContent='收合'}else{bd.innerHTML='<p>'+snip(d)+'</p>';x.textContent='展開全文';x.parentNode.scrollIntoView({block:'center'})}}});
+ else if(s.open){var d=D.dic.filter(function(d){return d.id===s.open})[0],bd=x.parentNode.querySelector('.body');if(x.textContent==='展開全文'){bd.innerHTML=dtext(d);x.textContent='收合'}else{bd.innerHTML='<p>'+snip(d)+'</p>';x.textContent='展開全文';x.parentNode.scrollIntoView({block:'center'})}}});
 document.addEventListener('change',function(e){if(e.target.dataset.k){var k=e.target.dataset.k,i=sel.indexOf(k);if(e.target.checked){if(i<0)sel.push(k)}else sel.splice(i,1);tray()}});
 $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[0]?a.slice(1)-b.slice(1):'vcl'.indexOf(a[0])-'vcl'.indexOf(b[0])}).map(function(k){if(k[0]==='l'){var c=LA[+k.slice(1)];return c.x+'（《天主教法典》'+c.n+'條'+(c.o?'，舊版':'')+'）'}if(k[0]==='c'){var c=CC[+k.slice(1)];return c.x+'（《天主教教理》'+c.n+'）'}var v=V[+k.slice(1)];return v.t+'（'+v.b.a[0]+' '+v.c+':'+v.l+'）'}).join('\n');copy(t,function(ok){$('cp').textContent=ok?'已複製':'複製失敗，請手動選取';setTimeout(function(){$('cp').textContent='複製內容與出處'},1800)})};
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
