@@ -187,15 +187,17 @@ var terms=[];
 function mk(t){if(!terms.length)return esc(t);var f=fold(t),h=[];terms.forEach(function(w){var i=-1;while((i=f.indexOf(w,i+1))>=0)for(var j=0;j<w.length;j++)h[i+j]=1});var o='',on=false;for(var i=0;i<t.length;i++){if(!!h[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t[i])}return o+(on?'</mark>':'')}
 /* 地名：點了看地圖。地圖與地名表都在另外匯入的檔裡，沒有就不顯示 */
 var MP=window.MAPS||null,MF={},MB={};if(MP){Object.keys(MP.P).concat(MP.BK).forEach(function(w){var c=w.charAt(0);(MF[c]=MF[c]||[]).push(w)});for(var _c in MF)MF[_c].sort(function(a,b){return b.length-a.length});MP.BK.forEach(function(w){MB[w]=1})}
+/* 河、溪、山、谷是名稱的一部分，一起標（約但河、熙雍山、本希農山谷） */
+function plx(w,s){if(/[河溪山谷海湖城]$/.test(w)||/^(巴比倫|雇士|埃及)$/.test(w))return'';var m=/^(?:河|溪|山谷|谷|山(?![地區洞崗坡砦脊]))/.exec(s);return m?m[0]:''}
 function vt(t,bid,plain){var f=plain?esc:mk;if(!MP)return f(t);var o='',p=0,i=0;
  while(i<t.length){var L=MF[t.charAt(i)],w='';if(L)for(var j=0;j<L.length;j++)if(t.substr(i,L[j].length)===L[j]){w=L[j];break}
   if(!w){i++;continue}
-  var only=MP.O[w];if(!MB[w]&&(!only||only.indexOf(bid)>=0)&&(/人$/.test(w)||t.charAt(i+w.length)!=='人')){o+=f(t.slice(p,i))+'<span class="pl" role="button" tabindex="0" data-pl="'+w+'" data-bk="'+bid+'">'+f(w)+'</span>';p=i+w.length}
+  var only=MP.O[w];if(!MB[w]&&(!only||only.indexOf(bid)>=0)&&(/人$/.test(w)||t.charAt(i+w.length)!=='人')){var nm=w+plx(w,t.substr(i+w.length,2));o+=f(t.slice(p,i))+'<span class="pl" role="button" tabindex="0" data-pl="'+w+'" data-nm="'+nm+'" data-bk="'+bid+'">'+f(nm)+'</span>';p=i+nm.length;i+=nm.length-w.length}
   i+=w.length}
  return p?o+f(t.slice(p)):f(t)}
 var mS={},mZ=1;
 function mOrder(w,bid){var a=Object.keys(MP.P[w]),pf=MP.pf[bid]||[];return a.sort(function(x,y){var i=pf.indexOf(x),j=pf.indexOf(y);return(i<0?99:i)-(j<0?99:j)||x-y})}
-function mShow(w,bid){var L=mOrder(w,bid);mS={w:w,L:L};$('mti').textContent=w;$('mt').innerHTML=L.map(function(n){return'<button type="button" data-mp="'+n+'">'+esc(MP.maps[n].t)+'</button>'}).join('');if(!$('mdlg').open)$('mdlg').showModal();mPick(L[0])}
+function mShow(w,bid,nm){var L=mOrder(w,bid);mS={w:w,L:L};$('mti').textContent=nm||w;$('mt').innerHTML=L.map(function(n){return'<button type="button" data-mp="'+n+'">'+esc(MP.maps[n].t)+'</button>'}).join('');if(!$('mdlg').open)$('mdlg').showModal();mPick(L[0])}
 function mPick(n){var m=MP.maps[n],B=MP.P[mS.w][n],l=MP.LB[mS.w],q=B.some(function(b){return b[4]});mS.n=n;$('mt').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mp===n)});
  $('mn').textContent=[m.t+(m.y?'（'+m.y+'）':''),l?'圖上寫作「'+l+'」':'',B.length>1?'圖上標了 '+B.length+' 處':'',q?'圖上有「？」，表示位置還不確定':''].filter(Boolean).join('。')+'。';mS.k=0;if(B.length>1)$('mn').insertAdjacentHTML('beforeend',' <button type="button" class="lk" id="mk" style="margin:0;padding:2px 4px">看另一處</button>');
  $('mi').innerHTML='<p style="padding:20px;margin:0;color:#234">地圖讀取中…</p>';$('mi').style.width=$('mi').style.height='';
@@ -281,7 +283,7 @@ $('mdlg').addEventListener('click',function(e){var b=e.target.closest('[data-mp]
  v.addEventListener('touchstart',function(e){if(e.touches.length===2){d0=ds(e);z0=mZ}},{passive:true});v.addEventListener('touchmove',function(e){if(e.touches.length!==2||!d0)return;e.preventDefault();var r=v.getBoundingClientRect();mZoom(z0*ds(e)/d0,(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,(e.touches[0].clientY+e.touches[1].clientY)/2-r.top)},{passive:false});v.addEventListener('touchend',function(e){if(e.touches.length<2)d0=0});
  v.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();var r=v.getBoundingClientRect();mZoom(mZ*(e.deltaY<0?1.12:.89),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  v.addEventListener('mousedown',function(e){if(e.button)return;md=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop];e.preventDefault()});window.addEventListener('mousemove',function(e){if(md){v.scrollLeft=md[2]-e.clientX+md[0];v.scrollTop=md[3]-e.clientY+md[1]}});window.addEventListener('mouseup',function(){md=null})})($('mv'));
-document.addEventListener('click',function(e){var x=e.target.closest('[data-pl]');if(x)mShow(x.dataset.pl,x.dataset.bk)});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.pl){e.preventDefault();mShow(e.target.dataset.pl,e.target.dataset.bk)}});
+document.addEventListener('click',function(e){var x=e.target.closest('[data-pl]');if(x)mShow(x.dataset.pl,x.dataset.bk,x.dataset.nm)});document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.pl){e.preventDefault();mShow(e.target.dataset.pl,e.target.dataset.bk,e.target.dataset.nm)}});
 function show(b,c,v){var ch=CH[b.id+c];$('dti').textContent=b.n+' 第 '+c+' 章';
  $('dbd').innerHTML=ch?'<div>'+(c>1?'<button class="lk" data-r="'+b.id+'|'+(c-1)+'|">上一章</button>':'')+(c<b.m?'<button class="lk" data-r="'+b.id+'|'+(+c+1)+'|">下一章</button>':'')+'</div>'+ch.map(function(x){return'<p class="t v'+(inV(x,v)?' hit':'')+'"><sup>'+x.l+'</sup>'+vt(x.t,b.id)+'</p>'}).join(''):'<p>'+miss(b,c)+'</p>';
  if(!$('dlg').open)$('dlg').showModal();var h=$('dbd').querySelector('.hit');$('dlg').scrollTop=0;if(h)h.scrollIntoView({block:'center'})}
