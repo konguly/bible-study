@@ -187,8 +187,8 @@ var terms=[];
 function mk(t){if(!terms.length)return esc(t);var f=fold(t),h=[];terms.forEach(function(w){var i=-1;while((i=f.indexOf(w,i+1))>=0)for(var j=0;j<w.length;j++)h[i+j]=1});var o='',on=false;for(var i=0;i<t.length;i++){if(!!h[i]!==on){o+=on?'</mark>':'<mark>';on=!on}o+=esc(t[i])}return o+(on?'</mark>':'')}
 /* 地名：點了看地圖。地圖與地名表都在另外匯入的檔裡，沒有就不顯示 */
 var MP=window.MAPS||null,MF={},MB={};if(MP){Object.keys(MP.P).concat(MP.BK).forEach(function(w){var c=w.charAt(0);(MF[c]=MF[c]||[]).push(w)});for(var _c in MF)MF[_c].sort(function(a,b){return b.length-a.length});MP.BK.forEach(function(w){MB[w]=1})}
-/* 河、溪、山、谷是名稱的一部分，一起標（約但河、熙雍山、本希農山谷） */
-function plx(w,s){if(/[河溪山谷海湖城]$/.test(w)||/^(巴比倫|雇士|埃及)$/.test(w))return'';var m=/^(?:河|溪|山谷|谷|山(?![地區洞崗坡砦脊]))/.exec(s);return m?m[0]:''}
+/* 名稱後面的河、山、谷、曠野、平原、城等一起標（約但河、西乃曠野、耶里哥平原） */
+function plx(w,s){if(/[河溪山谷海湖城]$/.test(w))return'';var m=/^(?:河|溪|山谷|山地|山區|谷|曠野|平原|山(?![洞崗坡砦脊])|城(?![門牆墻垣市邑郊])|島(?!嶼))/.exec(s);return m&&!(m[0]==='河'&&/^(巴比倫|雇士|埃及)$/.test(w))?m[0]:''}
 function vt(t,bid,plain){var f=plain?esc:mk;if(!MP)return f(t);var o='',p=0,i=0;
  while(i<t.length){var L=MF[t.charAt(i)],w='';if(L)for(var j=0;j<L.length;j++)if(t.substr(i,L[j].length)===L[j]){w=L[j];break}
   if(!w){i++;continue}
