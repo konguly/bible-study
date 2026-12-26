@@ -268,6 +268,11 @@ function hdt(x){return(x.h||[]).filter(function(g){return!g[0]}).map(hd1).join('
 function hdm(s,x){(x.h||[]).filter(function(g){return g[0]}).reverse().forEach(function(g){var n=0,i=0;while(i<s.length&&n<g[0]){var c=s.charAt(i);if(c==='<')i=s.indexOf('>',i)+1;else{if(c==='&')i=s.indexOf(';',i);i++;n++}}while(s.substr(i,2)==='</')i=s.indexOf('>',i)+1;s=s.slice(0,i)+hd1(g)+s.slice(i)});return s}
 /* 經文裡是地名、但位置不明所以沒有地圖：章節 → 名字:第幾次出現:說明 */
 var PNC={'創4:16':'諾得:1:地名','創4:17':'哈諾客:2:城名'};
+/* 支派名後面接「地、境內、山區、各城…」是指領土，開地圖；TRX 是另外逐節認定的 */
+var TRB='勒烏本|西默盎|依撒加爾|則步隆|厄弗辣因|默納協|本雅明|納斐塔里|加得|阿協爾',TRR=new RegExp('^(?:'+TRB+')$'),TRC=new RegExp('^(?:(?:、|和|與|及|以及|、?以迄)(?:'+TRB+'|猶大))+'),
+TRG=/^的?(?:(?:一切|所有|各|全|整個|其他)的?)?(?:地|境|山地|山區|山[上聽]|邊境|邊界|城(?!門)|鄉村|屯貨城|堅城|南部|森林)/,TRP=/^的?(?:革巴|巴耳哈祚爾|貝特舍默士|阿雅隆)/,
+TRX={'列上4:15':'納斐塔里','列上4:16':'阿協爾 則步隆','列上4:17':'依撒加爾','列上4:18':'本雅明','列上4:19':'加得','編下30:10':'則步隆','耶50:19':'厄弗辣因','依7:2':'厄弗辣因','蘇19:27':'則步隆','蘇19:34':'則步隆 阿協爾'};
+function terr(t,i,w,ref){if(!TRR.test(w)||!MP.P[w])return false;if((' '+(TRX[ref]||'')+' ').indexOf(' '+w+' ')>=0)return true;var a=t.slice(i+w.length);if(TRP.test(a))return true;return TRG.test(a.replace(TRC,''))}
 function vt(t,bid,cv,plain){var pc=(PNC[BI[bid].a[0]+cv]||'').split(':'),pq=0;var ref=BI[bid].a[0]+cv,nk={};var f0=plain?esc:mk,PA=ptok(t),PS=PA.filter(function(x){return(PK[x[1]]||pment(x[1],ref))&&t.charAt(x[0]+x[1].length)!=='人'}).concat(sgl(t,ref,PA)),XS=nxs(t,ref,PA),CV=bid+'|'+cv.replace(':','|');
  function ov(b,n){return XS.some(function(x){return x[0]<b+n&&x[0]+x[1].length>b})}
  PS=PS.filter(function(x){return!ov(x[0],x[1].length)&&!(ref==='瑪27:46'&&x[1]==='厄里')}).concat(XS).sort(function(a,b){return a[0]-b[0]});
@@ -275,7 +280,7 @@ function vt(t,bid,cv,plain){var pc=(PNC[BI[bid].a[0]+cv]||'').split(':'),pq=0;va
  if(!MP)return f(t,0);var o='',p=0,i=0;
  while(i<t.length){var L=MF[t.charAt(i)],w='',pk='';if(L)for(var j=0;j<L.length;j++)if(t.substr(i,L[j].length)===L[j]&&((pk=pkey(L[j],bid,cv))||MB[L[j]])){w=L[j];break}
   if(!w){i++;continue}
-  var only=MP.O[w];if((!MB[w]||MV[w]&&pk)&&(!only||only.indexOf(bid)>=0)&&(/人$|^(厄耳科士|拉刻待孟|瑪斯勒卡|瑪革彼士|約特巴|苛則巴|阿瑪伍|默洛諾特)$/.test(w)||t.charAt(i+w.length)!=='人')&&(pk!==w&&!(/^-/.test(NN[w]||'')&&!isP(w,ref,0))||isP(w,ref,(nk[w]=(nk[w]||0)+1)-1)||NR[w]&&/#/.test(NR[w][0])&&(' '+NR[w][1]+' ').indexOf(' '+ref+' ')>=0)&&!ov(i,w.length)){if(pk===w&&NR[w]&&(' '+NR[w][1]+' ').indexOf(' '+ref+' ')>=0&&MP.P[NR[w][0]])pk=NR[w][0];var nm=w+plx(w,t.substr(i+w.length,2));o+=f(t.slice(p,i),p)+'<span class="pl" role="button" tabindex="0" data-pl="'+pk+'" data-nm="'+nm+'" data-bk="'+bid+'" data-cv="'+CV+'">'+f(nm)+'</span>';p=i+nm.length;i+=nm.length-w.length}
+  var only=MP.O[w];if(((!MB[w]||MV[w]&&pk)&&(!only||only.indexOf(bid)>=0)&&(/人$|^(厄耳科士|拉刻待孟|瑪斯勒卡|瑪革彼士|約特巴|苛則巴|阿瑪伍|默洛諾特)$/.test(w)||t.charAt(i+w.length)!=='人')&&(pk!==w&&!(/^-/.test(NN[w]||'')&&!isP(w,ref,0))||isP(w,ref,(nk[w]=(nk[w]||0)+1)-1)||NR[w]&&/#/.test(NR[w][0])&&(' '+NR[w][1]+' ').indexOf(' '+ref+' ')>=0)||terr(t,i,w,ref)&&(pk=w))&&!ov(i,w.length)){if(pk===w&&NR[w]&&(' '+NR[w][1]+' ').indexOf(' '+ref+' ')>=0&&MP.P[NR[w][0]])pk=NR[w][0];var nm=w+plx(w,t.substr(i+w.length,2));o+=f(t.slice(p,i),p)+'<span class="pl" role="button" tabindex="0" data-pl="'+pk+'" data-nm="'+nm+'" data-bk="'+bid+'" data-cv="'+CV+'">'+f(nm)+'</span>';p=i+nm.length;i+=nm.length-w.length}
   i+=w.length}
  return o+f(t.slice(p),p)}
 /* mX,mY：地圖左上角在視窗裡的位置；mZ：目前倍率；mB：已排版的倍率 */
