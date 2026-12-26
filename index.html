@@ -46,7 +46,7 @@ footer{max-width:1400px;margin:auto;padding:0 16px 100px;color:var(--mute);font-
 .mk{position:absolute;border:3px solid #d3141b;border-radius:10px;box-shadow:0 0 0 2px #fff,0 0 0 5px #d3141b40;pointer-events:none}.mk.es{border-style:dashed;border-radius:50%;box-shadow:0 0 0 2px #fffc}.mk.es b{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;white-space:nowrap;background:#fff;color:#a8121a;border-radius:5px;padding:1px 7px;font-size:14px}.mz{display:flex;gap:6px;flex:none;align-items:center}.mz button{min-width:42px;height:36px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 .pn{cursor:pointer;border-bottom:1px dotted var(--mute);-webkit-touch-callout:none}.pn[data-ct]{border-bottom:2px dotted var(--link)}
 .pn:hover{color:var(--link)}#pdlg{margin:auto auto 0;width:min(760px,100vw);max-width:100vw;max-height:62vh;border-radius:16px 16px 0 0;z-index:11;padding:14px 20px calc(18px + env(safe-area-inset-bottom))}#pdlg.old{left:0;right:0;top:auto;bottom:0}#pdlg .a{display:flex;justify-content:space-between;align-items:center;gap:10px}#pdlg .a strong{font-size:1.19em}#pdlg p{margin:.5em 0}.rl{margin:0 0 12px}.rl b{display:block;font-size:.94em;color:var(--mute);margin-bottom:6px}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hidden}#dbd{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hidden;overscroll-behavior:contain}#dbd{overflow-wrap:anywhere}
 </style></head><body>
 <header><div class="in"><div class="top"><h1><button id="home">聖經查經平台</button></h1><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span></div>
 <form id="f"><input id="q" type="search" autocomplete="off" placeholder="關鍵字、創 12:1-3、教理 1030" aria-label="輸入關鍵字或章節"><button>查詢</button></form>
@@ -448,6 +448,13 @@ function run(){var q=$('q').value.trim();if(!q)return mode==='all'?home():browse
 function cnt(b,d,c,l){var n={b:['聖經',b],d:['辭典',d],c:['教理',c],l:['法典',l]};document.querySelectorAll('.tools [data-m]').forEach(function(x){var y=n[x.dataset.m];if(y)x.innerHTML=y[0]+(y[1]===undefined?'':' <span class="n">'+y[1]+'</span>')})}
 function miss(b,c){return c>b.m?b.n+'只有 '+b.m+' 章。':'這一版還沒有收錄'+b.n+'。'}
 [$('dlg'),$('mdlg'),$('pdlg')].forEach(function(dl){if(!dl.showModal){dl.className='old';Object.defineProperty(dl,'open',{get:function(){return dl.hasAttribute('open')}});dl.showModal=function(){dl.setAttribute('open','')};dl.close=function(){dl.removeAttribute('open')}}});
+/* 開著視窗時鎖住後面的頁面：手指下的視窗捲不動，就不讓滑動傳出去 */
+var tX=0,tY=0;
+function canS(el,dx,dy){var h=Math.abs(dx)>Math.abs(dy);for(;el&&el.nodeType===1;el=el.parentNode){var s=getComputedStyle(el),o=h?s.overflowX:s.overflowY;if(o==='auto'||o==='scroll'){var p=h?el.scrollLeft:el.scrollTop,m=h?el.scrollWidth-el.clientWidth:el.scrollHeight-el.clientHeight,d=h?dx:dy;if(m>1&&(d>0?p<m-1:p>0))return true}if(el.tagName==='DIALOG')return false}return false}
+function lockS(e,dx,dy){if(e.cancelable&&document.querySelector('dialog[open]')&&!canS(e.target,dx,dy))e.preventDefault()}
+document.addEventListener('touchstart',function(e){tX=e.touches[0].clientX;tY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches.length===1)lockS(e,tX-e.touches[0].clientX,tY-e.touches[0].clientY)},{passive:false});
+document.addEventListener('wheel',function(e){if(!e.ctrlKey)lockS(e,e.deltaX,e.deltaY)},{passive:false});
 $('px').onclick=function(){$('pdlg').close()};$('pf').onclick=pfull;$('pdlg').onclick=function(e){if(e.target===this)this.close()};$('md').onclick=function(){pcard(mS.e,'g',mS.cv,$('mti').textContent)};
 $('mx').onclick=function(){mS.min=0;$('mdlg').close();$('mi').innerHTML=''};$('mo').onclick=function(){mZoom(mZ/1.35)};$('mp').onclick=function(){mZoom(mZ*1.35)};
 $('mdlg').addEventListener('click',function(e){var b=e.target.closest('[data-mp]');if(b)mPick(b.dataset.mp);else if(e.target.id==='mk'){var B=MP.P[mS.w][mS.n];mS.k=(mS.k+1)%B.length;b=B[mS.k];mC((b[0]+b[2])/2,(b[1]+b[3])/2)}else if(e.target===this)$('mx').onclick()});
