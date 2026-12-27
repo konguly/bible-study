@@ -94,6 +94,8 @@ function lat(s){return s.replace(/[A-Za-z\u00c0-\u024f][A-Za-z\u00c0-\u024f'’.
 function nz(s){return s.replace(/[\s（）()\[\]【】、,，\/《》]/g,'')}
 D.dic.forEach(function(d){var m=d.x.match(/^([^\n]{1,60}?)\s*[（(]([A-Za-z][^\n（）()]{0,260}?)[）)]\s*/);if(m&&nz(m[1])===nz(d.t)&&d.x.length>m[0].length){d.x=d.x.slice(m[0].length);if(!d.e)d.e=m[2].replace(/,/g,', ')}});
 D.dic.forEach(function(d){d.x=lat(d.x).replace(/嶽(?=[》;；])/g,'岳').replace(/覆活/g,'復活');d.e=lat(d.e)});
+/* 辭典原文的錯字，開啟時改正（字數不變，不必重新匯入） */
+(function(o){D.dic.forEach(function(d){var r=o[d.id];if(r)d.x=d.x.split(r[0]).join(r[1])})})({"15241":["厄森","厄林"],"15549":["勤非丁","勒非丁"],"15426":["散瑪黎雅","撒瑪黎雅"],"15804":["敦利亞","敘利亞"],"17874":["貝落特","貝洛特"],"15884":["美索不達迷亞","美索不達米亞"],"15574":["米索不達米亞","美索不達米亞"],"15791":["塞浦魯斯","塞浦路斯"],"16334":["提比黎雅","提庇黎雅"],"16068":["蘇苛特","穌苛特"],"15831":["依貝肋寒","依貝肋罕"],"16215":["突巴爾","突巴耳"]});
 D.dic.forEach(function(d){d.ft=fold(d.t);d.fx=fold(d.x);d.fe=d.e.toLowerCase()});
 var CC=D.cat,CN={};CC.forEach(function(c,i){c.i=i;c.f=fold(c.x);c.fh=fold(c.h);CN[c.n]=c});
 var LA=D.law||[],LT=D.ltoc||[];LA.forEach(function(c,i){c.i=i;c.g=LT[c.s][1]+(c.h?'｜'+c.h:'');c.f=fold(c.x);c.fh=fold(c.g)});
