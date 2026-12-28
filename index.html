@@ -643,7 +643,8 @@ function run(){lastS();CUR=null;PG='';var q=$('q').value.trim();if(!q)return mod
  var all=V.filter(function(v){return terms.every(function(w){return v.f.indexOf(w)>=0})});
  var ds=[];D.dic.forEach(function(d){if(!terms.every(function(w){return d.ft.indexOf(w)>=0||d.fx.indexOf(w)>=0||d.fe.indexOf(w)>=0}))return;var r=0;terms.forEach(function(w){if(d.ft===w||d.ft.split(/[\[\]、\s]+/).indexOf(w)>=0)r+=200;else if(d.ft.indexOf(w)>=0)r+=100;else if(d.fe.indexOf(w)>=0)r+=60;r+=Math.min(40,d.fx.split(w).length-1)});d.r=r;ds.push(d)});ds.sort(function(a,b){return b.r-a.r});
  function aqb(w,o){return o.map(function(a){return' <button class="r" data-q="'+esc(q.replace(w,a))+'">改查「'+a+'」</button>'}).join('')}
- if(aq.nt.length)h+='<p class="note">'+aq.nt.map(function(n){var b=AB[n[1][0]];return'「'+esc(n[0])+'」在思高譯本是「'+n[1][0]+'」，已改用這個譯名查。'+(b&&b.n===n[1][0]?' <button class="r" data-gk="b|'+b.id+'|1">讀'+b.n+'</button>':'')+aqb(n[0],n[1].slice(1))}).join('<br>')+' <button class="r" data-rq="'+esc(q)+'">只查原來的字</button></p>';
+ var rq9=0;if(aq.nt.length){var rt=altQ(q,true).t,ct=function(L,F){L.forEach(function(x){if(rt.every(function(w){return F.some(function(k){return x[k]&&x[k].indexOf(w)>=0})}))rq9++})};ct(V,['f']);ct(D.dic,['ft','fx','fe']);ct(CC,['f','fh']);ct(LA,['f','fh'])}
+ if(aq.nt.length)h+='<p class="note">'+aq.nt.map(function(n){var b=AB[n[1][0]];return'「'+esc(n[0])+'」在思高譯本是「'+n[1][0]+'」，已改用這個譯名查。'+(b&&b.n===n[1][0]?' <button class="r" data-gk="b|'+b.id+'|1">讀'+b.n+'</button>':'')+aqb(n[0],n[1].slice(1))}).join('<br>')+(rq9?' <button class="r" data-rq="'+esc(q)+'">看原文就寫「'+esc(q)+'」的 '+rq9+' 處</button>':'')+'</p>';
  if(aq.sg.length)h+='<p class="note">'+aq.sg.map(function(n){return'「'+esc(n[0])+'」思高譯本多用「'+n[1].join('」或「')+'」。'+aqb(n[0],n[1])}).join('<br>')+'</p>';
  var by={};all.forEach(function(v){by[v.b.id]=(by[v.b.id]||0)+1});var ks=Object.keys(by),tot=all.length;if(sc&&by[sc])all=all.filter(function(v){return v.b.id===sc});else sc=scope='';
  var cs_=[];CC.forEach(function(c){if(!terms.every(function(w){return c.f.indexOf(w)>=0||c.fh.indexOf(w)>=0}))return;var r=0;terms.forEach(function(w){if(c.fh.indexOf(w)>=0)r+=5;r+=Math.min(6,c.f.split(w).length-1)});c.r=r;cs_.push(c)});cs_.sort(function(a,b){return b.r-a.r||a.i-b.i});
@@ -703,7 +704,7 @@ $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
 $('f').onsubmit=function(e){e.preventDefault();scope='';limB=40;limD=20;limC=20;limL=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('home').onclick=function(){mode='all';document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m==='all')});go('');window.scrollTo(0,0)};$('dbk').onclick=function(){var b=bk.pop();if(!b)return;$('dti').textContent=b[0];$('dbd').innerHTML=b[1];$('dlg').scrollTop=b[2];bkb()};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 /* ===== 第 97 版：我的（書籤、筆記、重點、回報、備份）、彌撒讀經、地圖路線、引用反查、長條目目錄 ===== */
-var VER='103',MY=null,CUR=null,ND=null;
+var VER='104',MY=null,CUR=null,ND=null;
 function myL(){var o=null;try{o=JSON.parse(localStorage.getItem('bs-my')||'null')}catch(e){}if(!o||typeof o!=='object')o={};o.mk=o.mk||{};o.bm=o.bm||[];delete o.rp;return o}
 MY=myL();
 function myS(f){MY=myL();f(MY);try{localStorage.setItem('bs-my',JSON.stringify(MY));return true}catch(e){alert('存不進去，可能是這台裝置的空間不足，或瀏覽器不允許儲存。');return false}}
