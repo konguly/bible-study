@@ -87,7 +87,6 @@ function $(s){return document.getElementById(s)}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fold(s){var o='';for(var i=0;i<s.length;i++)o+=F[s[i]]||s[i];return o.toLowerCase()}
 var V=[],CH={};B.forEach(function(b){for(var c in b.c||{}){CH[b.id+c]=b.c[c].map(function(x){var p=x[0].split(/\D+/),v={b:b,c:+c,l:x[0],s:x[0][0]==='補'?-1:+p[0],e:x[0][0]==='補'?-1:+p[p.length-1],t:x[1],h:b.h&&b.h[c]&&b.h[c][x[0]],f:fold(x[1]),k:V.length};V.push(v);return v})}});
-if(window.OLDFIX&&D.fx!==2)OLDFIX(D,V,F,B,fold);
 D.dic.forEach(function(d){d.ft=fold(d.t);d.fx=fold(d.x);d.fe=d.e.toLowerCase()});
 var CC=D.cat,CN={};CC.forEach(function(c,i){c.i=i;c.f=fold(c.x);c.fh=fold(c.h);CN[c.n]=c});
 var LA=D.law||[],LT=D.ltoc||[];LA.forEach(function(c,i){c.i=i;c.g=LT[c.s][1]+(c.h?'｜'+c.h:'');c.f=fold(c.x);c.fh=fold(c.g)});
@@ -681,7 +680,7 @@ $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
 function pnr(){if($('q').value.trim()){scope='';run();window.scrollTo(0,0)}}$('pn').onchange=pnr;document.addEventListener('click',function(e){if(e.target.closest('[data-pnon]')){$('pn').checked=true;pnr()}});$('f').onsubmit=function(e){e.preventDefault();scope='';limB=40;limD=20;limC=20;limL=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('home').onclick=function(){mode='all';document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m==='all')});go('');window.scrollTo(0,0)};$('dbk').onclick=function(){var b=bk.pop();if(!b)return;$('dti').textContent=b[0];$('dbd').innerHTML=b[1];$('dlg').scrollTop=b[2];bkb()};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 /* ===== 第 97 版：我的（書籤、筆記、重點、回報、備份）、彌撒讀經、地圖路線、引用反查、長條目目錄 ===== */
-var VER='111',MY=null,CUR=null,ND=null;
+var VER='112',MY=null,CUR=null,ND=null;
 function myL(){var o=null;try{o=JSON.parse(localStorage.getItem('bs-my')||'null')}catch(e){}if(!o||typeof o!=='object')o={};o.mk=o.mk||{};o.bm=o.bm||[];delete o.rp;return o}
 MY=myL();
 function myS(f){MY=myL();f(MY);try{localStorage.setItem('bs-my',JSON.stringify(MY));return true}catch(e){alert('存不進去，可能是這台裝置的空間不足，或瀏覽器不允許儲存。');return false}}
@@ -878,7 +877,7 @@ function screen(back){hide(true);
    msg('儲存中…');save(t,function(){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();location.reload()},bad)};
   r.readAsText(f)}}
 document.addEventListener('click',function(e){if(e.target.id==='reimp')screen(true)});
-load(function(t){if(!t)return screen();var d;try{d=JSON.parse(t)}catch(e){return screen()}function go(){load(function(x){window.MAPS=x||null;boot(d)},function(){boot(d)},'mapidx')}if(d.fx===2)return go();var o=document.createElement('script');o.src='old.js';o.onload=o.onerror=go;document.head.appendChild(o)},function(){screen()});
+load(function(t){if(!t)return screen();var d;try{d=JSON.parse(t)}catch(e){return screen()}load(function(x){window.MAPS=x||null;boot(d)},function(){boot(d)},'mapidx')},function(){screen()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 fetch('version.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(v){v=v.trim();if(!v)return;var o=localStorage.getItem('bs-ver');localStorage.setItem('bs-ver',v);if(o&&o!==v&&!document.getElementById('q').value)location.reload()}).catch(function(){});
 })();
