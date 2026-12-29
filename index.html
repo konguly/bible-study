@@ -74,7 +74,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hid
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='134';
+window.APP_READY=1;var APPV='135';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -642,7 +642,7 @@ function browse(){lastS();CUR=null;PG='';terms=[];cnt();var p=br[mode].split('|'
   if(!br.c){var last='';h='<h2>天主教教理<small>'+CC.length+' 條</small></h2>';TOC.forEach(function(t,i){var a=t[1].split(' - '),g=a.length>1||/^卷/.test(a[0])?a[0]:'';if(g!==last){h+='<h3>'+esc(g)+'</h3>';last=g}h+='<button class="ln" data-br="'+i+'"><span>'+esc(g&&a.length>1?a.slice(1).join('　'):a[0])+'</span><span class="en">'+t[0].replace('-','–')+'</span></button>'})}
   else{var k=+br.c,t=TOC[k],n=nav('','目錄',k?String(k-1):'','上一篇',k<TOC.length-1?String(k+1):'','下一篇'),lh='';CUR='c|'+k;
    h=n+'<h2>'+esc(t[1])+'</h2><div class="chips">'+bmb(CUR)+'</div><div class="card rd">'+CC.filter(function(c){return c.p===t[0]}).map(function(c){var s=c.h.split('｜')[1]||'',o=s&&s!==lh?'<h3>'+esc(s)+'</h3>':'';lh=s||lh;return o+'<div class="v"><span class="ref">'+c.n+'</span>'+ctext(c)+'</div>'}).join('')+'</div>'+n}}
- $('m').innerHTML='<div class="cols one"><section>'+h+'</section></div>'}
+ $('m').innerHTML='<div class="cols one"><section>'+frb()+h+(CUR?frb():'')+'</section></div>'}
 function lbrowse(){var h='';if(!LA.length)return needL();
  if(!br.l){var last='';h='<h2>天主教法典<small>'+LA.length+' 條</small></h2>';LT.forEach(function(t,i){if(t[0]!==last){h+='<h3>'+esc(t[0])+'</h3>';last=t[0]}h+='<button class="ln" data-br="'+i+'"><span>'+esc(t[1])+'</span><span class="en">'+t[2]+(t[3]>t[2]?'–'+t[3]:'')+'</span></button>'})}
  else{var k=+br.l,t=LT[k],n=nav('','目錄',k?String(k-1):'','上一篇',k<LT.length-1?String(k+1):'','下一篇'),lh='';CUR='l|'+k;
@@ -652,7 +652,7 @@ function needL(){return'<h2>天主教法典</h2><p class="note">這台裝置裡�
 function go(q){scope='';$('q').value=q;limB=40;limD=20;limC=20;limL=20;run()}
 function home(){terms=[];cnt();var lg=lastG();$('m').innerHTML='<div class="cols one"><section>'+(lg?'<button type="button" class="big" data-gk="'+esc(lg.k)+'" data-ix="'+(+lg.i||0)+'"><span><span class="en">繼續上次閱讀</span><b>'+esc(kti(lg.k))+(lg.v&&+lg.v>1?' 第 '+esc(lg.v)+' 節':'')+'</b></span><span aria-hidden="true">›</span></button>':'')+'<div class="chips"><button type="button" class="chip" data-go="st">救恩的故事</button><button type="button" class="chip" data-go="lit">彌撒讀經</button><button type="button" class="chip" data-go="rt">地圖路線</button><button type="button" class="chip" data-go="my">書籤與筆記</button></div>'+(window.WEB&&!MP?'<div class="card">讀經時可以點地名看地圖。請先匯入「聖經查經地圖.json」，匯入一次就好。<br><button class="chip" data-ri="1" style="margin-top:8px">匯入地圖</button></div>':'')+(window.WEB&&!(D.fx>=10)?'<div class="card"><b>有新的資料檔</b><br>辭典的錯字和錯誤的章節，已經直接改在「聖經查經資料.json」裡，請聯絡 Jason 更新並再匯入一次。匯入前也能照常使用，書籤和筆記不受影響。<br><button class="chip" data-ri="1" style="margin-top:8px">匯入新的資料檔</button></div>':'')+'<p class="note">'+D.note+'</p><h2>怎麼查</h2><div class="card">不輸入關鍵字，直接按上面的「聖經」「辭典」「教理」「法典」，可以翻閱全文。<br>兩個詞之間加空格，會找同時出現的經節，例如「亞巴郎 祝福」。<br>輸入簡體字也能查。<br>要用基督教的譯名查，請先勾選上面的「基督教譯名」，例如「以馬內利」「約翰福音 3:16」。<br>翻閱經文時，點節號（紅色小數字）可以畫重點、寫筆記。<br>經文後面有「被引用」的，點了看聖經哪裡引用了這一節。<br>讀經時，點藍色虛線的地名看地圖，點灰色點線的人名看辭典。<br>「經上記載」「應驗了…」這類畫藍色實線的字，點了看引用的是聖經哪一處。<br>畫橘色實線的長度、重量、容量和錢幣，點了看公制是多少。<br>辭典和教理裡的章節、辭典的「見某某」都可以點，直接看內容。<br>輸入「法典 1055」或「辭典 1711」（書上的號碼），直接看那一條。<br>勾選經節、教理或法典條目後，可一次複製內容與出處，貼到投影片。</div>'+(window.WEB?'<div class="chips"><button class="chip" data-ri="1">重新匯入資料</button></div>':'')+'</section></div>'}
 function chip(x){return'<button class="chip" data-q="'+esc(x)+'">'+esc(x)+'</button>'}
-function run(){lastS();CUR=null;PG='';var q=$('q').value.trim();if(!q)return mode==='all'?home():browse();
+function run(){lastS();CUR=null;PG='';FR=null;var q=$('q').value.trim();if(!q)return mode==='all'?home():browse();
  var nq=nrm(q),cm=nq.match(/^(?:天主教)?(?:教理|ccc)\s*第?\s*(\d+)(?:\s*[-~～]\s*(\d+))?\s*[條条號号]?$/i);cnt();if(cm){terms=[];var o=[];for(var z=+cm[1];z<=Math.min(+(cm[2]||cm[1]),+cm[1]+99);z++)if(CN[z])o.push(CN[z]);$('m').innerHTML='<div class="cols one"><section><h2>天主教教理<small>'+o.length+' 條</small></h2>'+(o.map(ccard).join('')||'<p class="note">教理的條號是 1 到 2865。</p>')+'</section></div>';return}
  var dm=nq.match(/^(?:聖經|圣经)?[辭辞]典\s*第?\s*(\d+)(?:\s*[-~～–]\s*(\d+))?\s*[號号條条]?$/);if(dm){terms=[];var o=[];for(var z=Math.max(1,+dm[1]);z<=Math.min(NO.length,+(dm[2]||dm[1]),+dm[1]+99);z++)o.push(z);$('m').innerHTML='<div class="cols one"><section><h2>聖經辭典<small>'+o.length+' 條</small></h2>'+(o.map(ncard).join('')||'<p class="note">辭典的號碼是 1 到 '+NO.length+'。</p>')+'</section></div>';return}
  var lm=nq.match(/^(?:天主教)?(?:法典|cic|can\.?)\s*第?\s*(\d+)(?:\s*[-~～]\s*(\d+))?\s*[條条]?$/i);if(lm){terms=[];var o=LA.slice(Math.max(0,+lm[1]-1),Math.min(1752,+(lm[2]||lm[1]),+lm[1]+99));$('m').innerHTML='<div class="cols one"><section>'+(LA.length?'<h2>天主教法典<small>'+o.length+' 條</small></h2>'+(o.map(lcard).join('')||'<p class="note">法典的條號是 1 到 1752。</p>'):needL())+'</section></div>';return}
@@ -768,8 +768,10 @@ function npan(k){var x=kv(k);if(!x)return;var m=MY.mk[k]||{};ND={k:k};$('nti').t
 function nsv(k,q){var ok=myS(function(o){var m=o.mk[k]||{};if(q.n!==undefined)m.n=q.n.trim()?q.n:'';if(q.c!==undefined)m.c=q.c;m.t=Date.now();if(m.n||m.c)o.mk[k]=m;else delete o.mk[k]},ND&&ND.f);if(ND){ND.f=!ok;$('nbd').querySelector('.nf').style.display=ok?'none':''}mkup(k);return ok}
 function dts(t){var d=new Date(t);return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 /* ---- 「我的」頁 ---- */
-var PG='';
-function page(p,h){lastS();CUR=null;PG=p;terms=[];cnt();$('q').value='';[$('pdlg'),$('dlg'),$('ndlg')].forEach(function(d){if(d.open)d.close()});document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed','false')});$('m').innerHTML='<div class="cols one"><section><div class="nv"><button type="button" class="chip" data-go="home">‹ 首頁</button></div>'+h+'</section></div>'}
+var PG='',FR=null; /* FR：從哪一頁點進來讀經的，和當時的捲動位置 */
+function frb(){return FR?'<div class="nv"><button type="button" class="chip pri" data-go="fr">‹ 回到'+(FR.p==='st'?'救恩的故事':'書籤與筆記')+'</button></div>':''}
+function frg(){var f=FR;if(!f)return;if(f.p==='st')sto();else my();window.scrollTo(0,f.y)}
+function page(p,h){lastS();CUR=null;FR=null;PG=p;terms=[];cnt();$('q').value='';[$('pdlg'),$('dlg'),$('ndlg')].forEach(function(d){if(d.open)d.close()});document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed','false')});$('m').innerHTML='<div class="cols one"><section><div class="nv"><button type="button" class="chip" data-go="home">‹ 首頁</button></div>'+h+'</section></div>'}
 function my(keep){var y0=keep?window.pageYOffset:0,K=Object.keys(MY.mk).filter(function(k){return kv(k)}).sort(function(a,b){return kv(a).k-kv(b).k}),h='';
  h+='<h2>書籤<small>'+MY.bm.length+'</small></h2>'+(MY.bm.length?MY.bm.slice().reverse().map(function(b){var t='';try{t=kti(b.k)}catch(e){t=b.k}return'<div class="ln mi"><button type="button" class="r" data-gk="'+esc(b.k)+'">'+esc(t)+'</button><button type="button" class="lk" data-bx="'+esc(b.k)+'" aria-label="移除書籤 '+esc(t)+'">移除</button></div>'}).join(''):'<p class="note">讀經文或辭典時，按「☆ 加書籤」，會列在這裡。</p>');
  h+='<h2 style="margin-top:22px">重點與筆記<small>'+K.length+'</small></h2>'+(K.length?K.map(function(k){var m=MY.mk[k],x=kv(k);return'<div class="card"><div class="row"><button type="button" class="r" data-gk="b|'+esc(k)+'">'+x.b.n+' '+x.c+':'+x.l+'</button><button type="button" class="lk" style="margin:0" data-np="'+esc(k)+'">修改</button></div><p class="t'+(m.c?' h'+m.c:'')+'">'+esc(x.t)+'</p>'+(m.n?'<p class="nt">'+esc(m.n).replace(/\n/g,'<br>')+'</p>':'')+'</div>'}).join('')+'<button type="button" class="chip" data-cn="1">複製全部筆記</button>':'<p class="note">翻閱經文時，點節號（紅色小數字），可以畫重點、寫筆記。</p>');
@@ -888,13 +890,13 @@ function dtool(d){return'<div class="chips" style="margin:8px 0 12px">'+bmb('d|'
 document.addEventListener('click',function(e){var t=e.target,x=t.closest('sup');if(x&&x.parentNode.dataset&&x.parentNode.dataset.v){npan(x.parentNode.dataset.v);return}
  x=t.closest('[data-nt],[data-np],[data-qb],[data-bm],[data-gk],[data-bx],[data-hc],[data-c1],[data-cn],[data-ex],[data-go],[data-ld],[data-ln2],[data-lk],[data-la],[data-ly],[data-lc],[data-rt],[data-tc],[data-tu]');if(!x)return;var s=x.dataset;
  if(s.nt)npan(s.nt);else if(s.np)npan(s.np);else if(s.qb)qbcard(s.qb);else if(s.bm)bmt(s.bm);
- else if(s.gk)goK(s.gk,+s.ix||0);
+ else if(s.gk){FR=PG==='st'||PG==='my'?{p:PG,y:window.pageYOffset}:null;goK(s.gk,+s.ix||0)}
  else if(s.bx){myS(function(o){o.bm=o.bm.filter(function(b){return b.k!==s.bx})});my(1)}
  else if(s.hc){if(!nsv(ND.k,{c:+s.hc}))return;[].forEach.call($('nbd').querySelectorAll('.sw [data-hc]'),function(b){b.setAttribute('aria-pressed',b.dataset.hc===s.hc&&s.hc!=='0')})}
  else if(s.c1){var v=kv(s.c1);copy(v.t+'（'+kref(s.c1)+'）',function(ok){tst(ok?'已複製':'複製失敗')})}
  else if(s.cn)copy(Object.keys(MY.mk).filter(function(k){return kv(k)&&MY.mk[k].n}).sort(function(a,b){return kv(a).k-kv(b).k}).map(function(k){return kref(k)+'　'+kv(k).t+'\n筆記：'+MY.mk[k].n}).join('\n\n'),function(ok){tst(ok?'已複製':'複製失敗')});
  else if(s.ex)exp();
- else if(s.go==='home')$('home').click();else if(s.go==='my')my();else if(s.go==='lit'){lday(tod());window.scrollTo(0,0)}else if(s.go==='rt')rlist();else if(s.go==='st')sto();
+ else if(s.go==='home')$('home').click();else if(s.go==='my')my();else if(s.go==='lit'){lday(tod());window.scrollTo(0,0)}else if(s.go==='rt')rlist();else if(s.go==='st')sto();else if(s.go==='fr')frg();
  else if(s.ld){if(s.ld==='l')llist();else{var n=tod();if(s.ld==='s')n+=(7-dw(n))%7;lday(n);window.scrollTo(0,0)}}
  else if(s.ln2){lday(+s.ln2);window.scrollTo(0,0)}
  else if(s.lk){lday(LQ.n!==null&&LQ.n!==undefined&&lit(LQ.n).indexOf(s.lk)>=0?LQ.n:null,s.lk);window.scrollTo(0,0)}
