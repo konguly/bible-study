@@ -6,7 +6,7 @@
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--ink:#1d2433;--mute:#626b7d;--line:#dcdfe6;--head:#1f2f4d;--red:#a8272d;--mark:#ffe79a;--link:#2a5298;--soft:#eceff5}
 @media(prefers-color-scheme:dark){:root{--bg:#12161f;--card:#1b212d;--ink:#e6e9f0;--mute:#9aa4b8;--line:#2f3747;--head:#17233b;--red:#f08b8b;--mark:#6b5410;--link:#92b6f5;--soft:#252d3c}}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}*{box-sizing:border-box}main,dialog{font-size:calc(16px*var(--z,1))}html{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}*{box-sizing:border-box}main,dialog{font-size:calc(16px*var(--z,1))}html{-webkit-tap-highlight-color:transparent}@media(hover:hover) and (pointer:fine){html{overflow-x:hidden;overflow-y:scroll}body{overflow-x:visible!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;overflow-x:hidden}
 header{position:sticky;top:0;z-index:5;background:var(--head);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
 .in{max-width:1400px;margin:auto}h1{font-size:18px;margin:0 0 8px;font-weight:700}
@@ -698,7 +698,7 @@ $('cp').onclick=function(){var t=sel.slice().sort(function(a,b){return a[0]===b[
 $('cl').onclick=function(){sel=[];tray();document.querySelectorAll('[data-k]').forEach(function(c){c.checked=false})};
 function pnr(){if($('q').value.trim()){scope='';run();window.scrollTo(0,0)}}$('pn').onchange=pnr;$('q').addEventListener('input',function(){if(!this.value.trim())cnt()});document.addEventListener('click',function(e){if(e.target.closest('[data-pnon]')){$('pn').checked=true;pnr()}});$('f').onsubmit=function(e){e.preventDefault();scope='';limB=40;limD=20;limC=20;limL=20;run();window.scrollTo(0,0);if('ontouchstart' in window)$('q').blur()};$('home').onclick=function(){mode='all';document.querySelectorAll('.tools [data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m==='all')});go('');window.scrollTo(0,0)};$('dbk').onclick=function(){var b=bk.pop();if(!b)return;$('dti').textContent=b[0];$('dbd').innerHTML=b[1];$('dlg').scrollTop=b[2];bkb()};$('dx').onclick=function(){$('dlg').close()};$('dlg').onclick=function(e){if(e.target===this)this.close()};
 /* ===== 第 97 版：我的（書籤、筆記、重點、回報、備份）、彌撒讀經、地圖路線、引用反查、長條目目錄 ===== */
-var VER='122',MY=null,CUR=null,ND=null;
+var VER='123',MY=null,CUR=null,ND=null;
 function myL(){var o=null;try{o=JSON.parse(localStorage.getItem('bs-my')||'null')}catch(e){}if(!o||typeof o!=='object')o={};o.mk=o.mk||{};o.bm=o.bm||[];delete o.rp;return o}
 MY=myL();
 function myS(f){MY=myL();f(MY);try{localStorage.setItem('bs-my',JSON.stringify(MY));return true}catch(e){alert('存不進去，可能是這台裝置的空間不足，或瀏覽器不允許儲存。');return false}}
