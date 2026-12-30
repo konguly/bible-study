@@ -74,7 +74,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hid
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='150';
+window.APP_READY=1;var APPV='151';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -921,13 +921,17 @@ document.addEventListener('click',function(e){var t=e.target,x=t.closest('sup');
  else if(s.lc){var o=[],V8=LX[LQ.k],R8=LQ.k==='E|0-7-VIGIL'?LV.map(function(q){return q}).concat([['福音',V8[3]]]):[['讀經一',V8[0]],['答唱詠',V8[1]],['讀經二',V8[2]],['福音',V8[3]]];R8.forEach(function(q,i){if(!q[1])return;var A8=q[1].split('/'),r=A8[LQ.a[i]||0]||A8[0];o.push(q[0]+'　'+r+(s.lc==='t'?'\n'+lvs(r).map(function(z){return z.t}).join(''):''))});copy(lnm(LQ.k)+'\n'+(s.lc==='t'?'\n':'')+o.join(s.lc==='t'?'\n\n':'\n'),function(ok){tst(ok?'已複製':'複製失敗')})}
  else if(s.rt){if(!MP){tst('要先匯入地圖');return}rst(+s.rt.split('|')[0],+s.rt.split('|')[1]||0)}
  else if(s.tc)tcgo(x);else if(s.tu)tcup(x)});
+/* 地圖路線：上下鍵、PageUp/PageDown、Home/End 捲動經文。選單有焦點時不搶 */
+var kT=0,kA=0;document.addEventListener('keydown',function(e){var K={ArrowDown:1,ArrowUp:-1,PageDown:2,PageUp:-2,End:3,Home:-3}[e.key],n=$('mn');if(!K||e.defaultPrevented||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!$('mdlg').open||$('ndlg').open||$('pdlg').open||$('dlg').open&&!$('mdlg').contains(e.target)&&e.target!==document.body||/^(TEXTAREA|SELECT|INPUT)$/.test(e.target.tagName)||n.scrollHeight<=n.clientHeight+1)return;
+ e.preventDefault();var t=Date.now(),m=n.scrollHeight-n.clientHeight,s=t-kA<350?kT:n.scrollTop,d=K<0?-1:1,a=Math.abs(K);kA=t;kT=Math.max(0,Math.min(m,a===3?(d>0?m:0):s+d*(a===2?n.clientHeight*.87:60)));
+ if(e.repeat||!n.scrollTo||matchMedia('(prefers-reduced-motion:reduce)').matches)n.scrollTop=kT;else n.scrollTo({top:kT,behavior:'smooth'})});
 /* 鍵盤左右鍵：看聖經時換章，看地圖路線時換站。打字、選單、小卡片開著時不動 */
 document.addEventListener('keydown',function(e){var L=e.key==='ArrowLeft',t=e.target;if(!L&&e.key!=='ArrowRight'||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||/^(TEXTAREA|SELECT)$/.test(t.tagName)||t.tagName==='INPUT'&&t.type!=='checkbox'||$('ndlg').open||$('pdlg').open)return;
  var x=null,re=L?/^上一[章卷]$/:/^下一[章卷]$/;function pick(s){return[].filter.call(document.querySelectorAll(s),function(b){return re.test(b.textContent)})[0]}
  if($('mdlg').open)x=mR&&$(L?'rp':'rx');else if($('dlg').open)x=pick('#dbd button.lk[data-r]');else x=pick('#m .nv button');
  if(x&&!x.disabled){e.preventDefault();x.click()}});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&(e.target.tagName==='SUP'||e.target.className==='nt')){e.preventDefault();e.target.click()}});
-$('my').onclick=function(){my()};$('nx').onclick=function(){$('ndlg').close()};$('ndlg').onclick=function(e){if(pdO===this&&outD(this,e))this.close()};$('ndlg').addEventListener('close',function(){if(PG==='my')my(1)});$('rp').onclick=function(){if(mR.i)rst(mR.r,mR.i-1);else if(mR.r>SB)rst(mR.r-1,RT[mR.r-1][2].length-1)};$('rx').onclick=function(){if(mR.i<RT[mR.r][2].length-1)rst(mR.r,mR.i+1);else if(mR.r>=SB&&mR.r<RT.length-1)rst(mR.r+1,0)};$('mdlg').addEventListener('close',rend);$('rc').onchange=function(){if(mR)rst(mR.r,+this.value)};
+$('my').onclick=function(){my()};$('nx').onclick=function(){$('ndlg').close()};$('ndlg').onclick=function(e){if(pdO===this&&outD(this,e))this.close()};$('ndlg').addEventListener('close',function(){if(PG==='my')my(1)});$('rp').onclick=function(){if(mR.i)rst(mR.r,mR.i-1);else if(mR.r>SB)rst(mR.r-1,RT[mR.r-1][2].length-1)};$('rx').onclick=function(){if(mR.i<RT[mR.r][2].length-1)rst(mR.r,mR.i+1);else if(mR.r>=SB&&mR.r<RT.length-1)rst(mR.r+1,0)};$('mdlg').addEventListener('close',rend);$('rc').onchange=function(){kA=0;if(document.documentElement.classList.contains('ms'))this.blur();if(mR)rst(mR.r,+this.value)};
 window.__t={lit:lit,lnm:lnm,LX:function(){if(!LX)lxi();return LX},toc:toc,lvs:lvs,rbx:rbx,RT:RT,QB:function(){qbi();return QB},mRank:mRank,mBx:mBx,pent:pent,psec:psec,PK:PK,ptok:ptok,rel:rel,dpl:dpl,dtext:dtext,dtt:dtt,DI:DI,vt:vt,MP:MP,def:function(i){return BI[DEF[i]]},NI:NI,dspans:dspans,LA:LA,LT:LT,DEF:DEF,V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home()}
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
