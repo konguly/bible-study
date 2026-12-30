@@ -74,7 +74,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hid
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='138';
+window.APP_READY=1;var APPV='139';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -630,11 +630,11 @@ function bki(id,nm){return DI[id]===undefined?'':'<button type="button" class="c
 function stB(){var o=[];if(FR&&FR.p==='st')STG.forEach(function(t){t[1].forEach(function(x){var b=AB[x[0]];if(o.indexOf(b)<0)o.push(b)})});return o}
 function stK(id,c){var r=-1;STG.forEach(function(t,k){t[1].forEach(function(x){if(AB[x[0]].id===id&&c>=x[2])r=k})});return r}
 /* 聖經書卷頁：依救恩史的時期排（主線 14 本在前，＊是成書較晚），或照聖經原來的順序 */
-var PER=['起初到曠野|創世紀 出谷紀 戶籍紀|肋未紀 申命紀 約伯傳＊','民長時期|若蘇厄書 民長紀|盧德傳','統一王國|撒慕爾紀上 撒慕爾紀下|編年紀上＊ 聖詠集 箴言 訓道篇＊ 雅歌＊','王國分裂|列王紀上 列王紀下~1–17|編年紀下＊ 亞毛斯 歐瑟亞 米該亞 依撒意亞 約納＊','放逐時期|列王紀下~18–25|多俾亞傳＊ 納鴻 索福尼亞 哈巴谷 耶肋米亞 哀歌 巴路克 亞北底亞 厄則克耳 達尼爾＊','返鄉時期|厄斯德拉上 厄斯德拉下|哈蓋 匝加利亞 瑪拉基亞 岳厄爾 艾斯德爾傳＊ 友弟德傳＊','瑪加伯抗暴|瑪加伯上|瑪加伯下 德訓篇 智慧篇','默西亞時期|路加福音|瑪竇福音 馬爾谷福音 若望福音','教會時期|宗徒大事錄|羅馬書 格林多前書 格林多後書 迦拉達書 厄弗所書 斐理伯書 哥羅森書 得撒洛尼前書 得撒洛尼後書 弟茂德前書 弟茂德後書 弟鐸書 費肋孟書 希伯來書 雅各伯書 伯多祿前書 伯多祿後書 若望一書 若望二書 若望三書 猶達書 若望默示錄'],BO='';
+var PER=['起初到曠野|創世紀 出谷紀 戶籍紀|約伯傳＊ 肋未紀 申命紀','民長時期|若蘇厄書 民長紀|盧德傳＊','統一王國|撒慕爾紀上 撒慕爾紀下|編年紀上＊ 聖詠集 箴言 雅歌＊ 訓道篇＊','王國分裂|列王紀上 列王紀下~1–17|編年紀下~1–28＊ 約納＊ 亞毛斯 歐瑟亞 依撒意亞~1–39 米該亞','放逐時期|列王紀下~18–25|多俾亞傳＊ 編年紀下~29–36＊ 索福尼亞 納鴻 哈巴谷 耶肋米亞 哀歌 亞北底亞 厄則克耳 巴路克＊ 達尼爾＊ 依撒意亞~40–55','返鄉時期|厄斯德拉上 厄斯德拉下|哈蓋 匝加利亞 依撒意亞~56–66 友弟德傳＊ 艾斯德爾傳＊ 瑪拉基亞 岳厄爾','瑪加伯抗暴|瑪加伯上|德訓篇 瑪加伯下 智慧篇','默西亞時期|路加福音|瑪竇福音 馬爾谷福音 若望福音','教會時期|宗徒大事錄|雅各伯書 得撒洛尼前書 得撒洛尼後書 格林多前書 格林多後書 迦拉達書 羅馬書 費肋孟書 哥羅森書 厄弗所書 斐理伯書 伯多祿前書 希伯來書 猶達書 弟茂德前書 弟鐸書 伯多祿後書 弟茂德後書 若望默示錄 若望一書 若望二書 若望三書'],BO='';
 try{BO=localStorage.getItem('bs-bo')||''}catch(e){}
 function gkRow(k){return'<div class="chips" style="align-items:center"><span class="en">'+{O:'舊約總論',N:'新約總論'}[k]+'</span>'+GKI[k].map(function(g){g=g.split('~');return bki(g[0],g[1])}).join('')+'</div>'}
 function perL(st){var N={};B.forEach(function(b){if(b.c)N[b.n]=b});function ch(l,c){return l.split(' ').map(function(x){var a=x.replace('＊','').split('~'),b=N[a[0]];return b?bb(b.id,b.n+(a[1]?' '+a[1]+' 章':'')+(x.indexOf('＊')>0?'<span class="en">＊</span>':''),c):''}).join('')}
- return'<h2>'+(st?'救恩的故事<small>14 卷</small>':'聖經<small>73 卷，依救恩史的時期</small>')+'</h2>'+(st?'':'<p class="en" style="margin:0 0 4px">紅色是主線 14 本，可以先讀。＊ 故事背景在這個時期，成書時間較晚。</p>')+PER.map(function(p){p=p.split('|');return'<h3 class="ph">'+p[0]+'</h3><div class="chips">'+ch(p[1],' ml')+(st?'':ch(p[2],''))+'</div>'}).join('')+(st?'':'<h3 class="ph">各類書卷的介紹</h3>'+gkRow('O')+gkRow('N'))}
+ return'<h2>'+(st?'救恩的故事<small>14 卷</small>':'聖經<small>73 卷，依救恩史的時期</small>')+'</h2>'+(st?'':'<p class="en" style="margin:0 0 4px">紅色是主線 14 本，可以先讀；其他書卷照主線故事的先後排。＊ 故事背景在這個時期，成書時間較晚。</p>')+PER.map(function(p){p=p.split('|');return'<h3 class="ph">'+p[0]+'</h3><div class="chips">'+ch(p[1],' ml')+(st?'':ch(p[2],''))+'</div>'}).join('')+(st?'':'<h3 class="ph">各類書卷的介紹</h3>'+gkRow('O')+gkRow('N'))}
 function boBar(){return'<div class="chips" role="group" aria-label="書卷排列">'+[['','依時期'],['o','依聖經順序']].map(function(x){return'<button type="button" class="chip" data-bo="'+x[0]+'" aria-pressed="'+(BO===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function browse(){lastS();CUR=null;PG='';terms=[];cnt();var p=br[mode].split('|'),h='';
  if(mode==='b'){var b=BI[p[0]],c=+p[1],SL=stB(),si=SL.indexOf(b);
