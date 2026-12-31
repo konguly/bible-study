@@ -74,7 +74,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}dialog{overflow-x:hid
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><span class="fs" role="group" aria-label="字體大小"><button type="button" data-fs="-1" aria-label="縮小字體" style="font-size:14px">A－</button><button type="button" data-fs="1" aria-label="放大字體" style="font-size:18px">A＋</button></span><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='155';
+window.APP_READY=1;var APPV='156';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -85,6 +85,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-fs]'
  i=Math.max(0,Math.min(S.length-1,i+(+b.dataset.fs)));ap();try{localStorage.setItem('bs-fs',i)}catch(x){}
  if(a){var d=a.getBoundingClientRect().top-y;if(box)dl.scrollTop+=d;else if(window.pageYOffset>0)window.scrollBy(0,d)}})})();
 function boot(D){
+/* 資料裡漏轉的簡體字和字形相近的錯字，載入時改正（一字換一字，位置不變） */
+(function(){var K={},A='虫缰咏羡碱别苏葱鼹晒蝎凄腌栖墻榖',Z='蟲韁詠羨鹼別蘇蔥鼴曬蠍淒醃棲牆穀',i,R=new RegExp('['+A+']|厘(?=訂)|恒(?=[常久產])|永恒','g');for(i=0;i<A.length;i++)K[A[i]]=Z[i];K['厘']='釐';K['恒']='恆';K['永恒']='永恆';
+function f(s){return s.replace(R,function(c){return K[c]})}
+D.books.forEach(function(b){for(var c in b.c||{})b.c[c].forEach(function(x){x[1]=f(x[1])})});D.dic.forEach(function(d){d.t=f(d.t);d.x=f(d.x)});D.cat.concat(D.law||[]).forEach(function(c){c.x=f(c.x)})})();
 var B=D.books,F=D.fold,BI={},AB={};
 B.forEach(function(b,i){b.i=i;BI[b.id]=b;[b.n].concat(b.a).forEach(function(a){AB[a]=b})});AB['若 一']=BI['1_John'];AB['若 二']=BI['2_John'];
 function $(s){return document.getElementById(s)}
