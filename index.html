@@ -106,7 +106,7 @@ document.addEventListener('submit',function(e){if(!window.BT){e.preventDefault()
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><button type="button" class="aa" data-aa="1" aria-label="字體大小"><small>A</small>A</button><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='176';
+window.APP_READY=1;var APPV='177';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -1103,7 +1103,7 @@ function load(cb,fail,k){db(function(d){var q=d.transaction('kv').objectStore('k
 function save(t,cb,fail){db(function(d){var x=d.transaction('kv','readwrite');x.objectStore('kv').put(t,'data');x.oncomplete=cb;x.onerror=x.onabort=fail},fail)}
 function saveMaps(d,cb,fail){db(function(b){var x=b.transaction('kv','readwrite'),s=x.objectStore('kv');s.put(d.idx,'mapidx');for(var k in d.img)s.put(d.img[k],'map'+k);x.oncomplete=cb;x.onerror=x.onabort=fail},fail)}
 window.getMap=function(n,cb){load(cb,function(){cb('')},'map'+n)};
-function hide(v){document.getElementById('pt').style.visibility=v?'hidden':'';document.querySelector('#f').style.display=document.querySelector('.tools').style.display=v?'none':''}
+function hide(v){document.querySelector('.top .icg').style.visibility=v?'hidden':'';document.querySelector('#f').style.display=document.querySelector('.tools').style.display=v?'none':''}
 function msg(t){document.getElementById('im').textContent=t}
 /* 資料檔缺東西時，不讓它存進去；已經存了壞的，就回到匯入畫面 */
 function okD(d){function s(x){return typeof x==='string'}try{return Array.isArray(d.books)&&d.books.length>=73&&d.books.every(function(b){return s(b.id)&&s(b.n)&&Array.isArray(b.a)&&b.m>0&&b.c})&&d.dic.every(function(x){return s(x.id)&&s(x.t)&&s(x.e)&&s(x.x)})&&d.cat.every(function(x){return x.n>0&&s(x.h)&&s(x.x)&&s(x.p)})&&(!d.law||d.law.every(function(x){return s(x.x)&&d.ltoc[x.s]}))&&typeof d.fold==='object'&&s(d.note)}catch(e){return false}}
