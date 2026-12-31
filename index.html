@@ -106,7 +106,7 @@ document.addEventListener('submit',function(e){if(!window.BT){e.preventDefault()
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><button type="button" class="aa" data-aa="1" aria-label="字體大小"><small>A</small>A</button><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='174';
+window.APP_READY=1;var APPV='175';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -717,7 +717,6 @@ var SL=[],lp=null,lpU=0,SM=0; /* SM：電腦上按了「分享經文」，正在
 var MS=!('ontouchstart'in window)||!!(window.matchMedia&&matchMedia('(any-pointer:fine)').matches); /* 有滑鼠 */
 function shb(){return MS?'<button type="button" class="chip" data-shs="1">分享經文</button>':''}
 document.addEventListener('click',function(e){var t=e.target.closest?e.target:null,x=t&&t.closest('[data-shs]'),k=t&&t.closest('[data-shk]');if(x){SM=1;sbar()}else if(k){$('ndlg').close();shw([k.dataset.shk])}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(SL.length||SM)&&!document.querySelector('dialog[open]'))sclr()});
 function vkey(e){if(!CUR||CUR.charAt(0)==='d')return'';if(e.dataset.v)return'b|'+e.dataset.v;var i=[].indexOf.call($('m').querySelectorAll('.rd .v'),e),c=secN(CUR.charAt(0),+CUR.split('|')[1])[i];return c?CUR+'|'+c.n:''}
 function vtx(k){var p=k.split('|');if(p[0]==='b'){var v=kv(k.slice(2));return v?[v.t,kref(k.slice(2))]:null}var c=p[0]==='c'?CN[p[2]]:LA[p[2]-1];return c?[c.x,(p[0]==='c'?'《天主教教理》':'《天主教法典》')+p[2]+'條']:null}
 function vmk(){[].forEach.call($('m').querySelectorAll('.rd .v'),function(e){var k=vkey(e);if(!k)return;e.classList.toggle('bk',MY.bm.some(function(b){return b.k===k}));e.classList.toggle('pk',SL.indexOf(k)>=0)})}
@@ -1086,12 +1085,15 @@ function top(){DS=DS.filter(function(d){return d.open});return DS[DS.length-1]}
 function g(){return!!(history.state&&history.state.bs)}
 function syn(){setTimeout(function(){var in_=top()||!HD.classList.contains('hm');if(in_&&!g()&&!IG)history.pushState({bs:1},'');else if(!in_&&g()&&!IG){IG=1;history.back()}},0)}
 document.addEventListener('click',syn);document.addEventListener('submit',syn);document.addEventListener('change',syn);
-window.addEventListener('popstate',function(){if(IG){IG=0;syn();return}if(g()){syn();return}var d=top();
+window.addEventListener('popstate',function(){if(IG){IG=0;syn();return}if(g()){syn();return}bkA()});
+/* 電腦按 Esc 也是退一層；打字打到一半先清掉字，選字中不動 */
+document.addEventListener('keydown',function(e){if(e.key!=='Escape'||e.defaultPrevented||e.repeat||e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;e.preventDefault();var q=$('q');if(!top()&&e.target===q&&q.value&&!onR()){q.value='';return}bkA()});
+function bkA(){var d=top();
  if(d){if(d.id==='dlg'&&$('dbk').style.display!=='none')$('dbk').onclick();else if(d.id==='mdlg')$('mx').onclick();else d.close()}
  else if(SL.length||SM)sclr();
  else if(HD.classList.contains('hm'))return;
  else if(HD.classList.contains('rdr')){if(HD.classList.contains('frm'))frg();else $('rhm').onclick()}
- else if(RET)grd();else upg();syn()})})();
+ else if(RET)grd();else upg();syn()}})();
 window.__t={lit:lit,lnm:lnm,LX:function(){if(!LX)lxi();return LX},toc:toc,lvs:lvs,rbx:rbx,RT:RT,QB:function(){qbi();return QB},mRank:mRank,mBx:mBx,pent:pent,psec:psec,PK:PK,ptok:ptok,rel:rel,dpl:dpl,dtext:dtext,dtt:dtt,DI:DI,vt:vt,MP:MP,def:function(i){return BI[DEF[i]]},NI:NI,dspans:dspans,LA:LA,LT:LT,DEF:DEF,V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home();window.BT=1;if(window.PT==='#f>button'&&!$('q').value.trim())window.PT=null;if(window.PT){var pt=document.querySelector(window.PT);window.PT=null;if(pt)pt.click()}}
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
