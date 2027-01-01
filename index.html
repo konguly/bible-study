@@ -35,6 +35,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .tools .n{font-size:.88em}@media(max-width:480px){.tools{gap:5px}.tools button{padding:3px 7px}}.old{display:inline-block;font-size:.8em;color:var(--red);border:1px solid var(--red);border-radius:6px;padding:0 7px;margin:2px 0}
 .note{background:var(--soft);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:.94em}
 .hd{display:block;font-weight:700;margin:1.15em 0 .35em;line-height:1.5}.hd1{font-size:1.1em;text-align:center;color:var(--red)}.hd3{font-size:.88em;color:var(--mute);margin:.7em 0 .2em}.rd>.hd:first-child,.hd1+.hd2{margin-top:.2em}.v{margin:.25em 0}.v sup{color:var(--red);font-size:.75em;margin-right:4px}.v.hit{background:var(--soft);border-radius:6px;padding:2px 8px;margin-left:-8px;margin-right:-8px}
+.swb,.swp{position:fixed;left:0;top:0;right:0;bottom:0;background:var(--bg);z-index:60;overflow:hidden;pointer-events:none}.swp{z-index:61;box-shadow:0 0 18px #0007}
 #tray{position:fixed;left:0;right:0;bottom:0;background:var(--head);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;z-index:6}#tray .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #tray button{border:1px solid #ffffff66;background:transparent;color:#fff;border-radius:8px;padding:5px 14px;cursor:pointer}#tray .go{background:#fff;color:#1f2f4d;font-weight:700}
 dialog.old{display:none;color:var(--ink);border:0;border-radius:12px;padding:0;font-size:calc(16px*var(--z,1));position:fixed;left:3vw;right:3vw;top:7vh;margin:auto;overflow:auto;z-index:9;box-shadow:0 0 0 100vmax #0009}dialog.old[open]{display:block}dialog{border:0;border-radius:12px;background:var(--card);color:var(--ink);width:min(760px,94vw);max-height:86vh;padding:0}dialog::backdrop{background:#0009}
@@ -106,7 +107,7 @@ document.addEventListener('submit',function(e){if(!window.BT){e.preventDefault()
 <dialog id="dlg"><div class="dh"><button class="lk" id="dbk" style="display:none;margin:0;white-space:nowrap;font-size:16px;padding:8px 4px">‹ 返回</button><strong id="dti"></strong><button type="button" class="aa" data-aa="1" aria-label="字體大小"><small>A</small>A</button><button class="lk" id="dx" style="margin:0">關閉</button></div><div class="db" id="dbd"></div></dialog>
 <script>window.WEB=1</script>
 <script>
-window.APP_READY=1;var APPV='177';
+window.APP_READY=1;var APPV='178';
 /* 用滑鼠或手指點的不畫焦點框，按 Tab 移動時才畫 */
 (function(){var c=document.documentElement.classList;document.addEventListener('pointerdown',function(){c.add('ms')},true);document.addEventListener('keydown',function(e){if(e.key==='Tab')c.remove('ms')},true)})();
 (function(){var S=[.85,1,1.15,1.3,1.5,1.75,2],i=1;try{var s=localStorage.getItem('bs-fs');if(s!==null&&S[+s])i=+s}catch(e){}
@@ -1080,11 +1081,11 @@ $('my').onclick=function(){my()};$('nx').onclick=function(){$('ndlg').close()};$
 (function(){var L=[V,D.dic,CC,LA],a=0,i=0;function go(){var t=Date.now();while(a<4&&Date.now()-t<12){var o=L[a][i++];if(!o){a++;i=0;continue}if(a===0)o.f;else if(a===1){o.ft;o.fx}else{o.f;o.fh}}if(a<4)setTimeout(go,25)}setTimeout(go,1500)})();
 document.addEventListener('change',function(e){if(e.target.id==='ssel'){scope=e.target.value;limB=40;run();window.scrollTo(0,0)}});
 /* 手機的返回鍵、瀏覽器的上一頁：先關視窗，再和左上角的「‹」一樣退一層；在首頁才真的離開 */
-(function(){if(!window.history||!history.pushState)return;var DS=[],IG=0;try{history.scrollRestoration='manual'}catch(e){}
+(function(){if(!window.history||!history.pushState)return;var DS=[],IG=0,STA=navigator.standalone===true;try{history.scrollRestoration='manual'}catch(e){}
 [$('dlg'),$('mdlg'),$('pdlg'),$('ndlg'),$('fdlg'),$('sdlg'),$('cdlg')].forEach(function(d){var o=d.showModal;d.showModal=function(){DS=DS.filter(function(x){return x!==d});DS.push(d);o.call(d)};d.addEventListener('close',syn)});
 function top(){DS=DS.filter(function(d){return d.open});return DS[DS.length-1]}
 function g(){return!!(history.state&&history.state.bs)}
-function syn(){setTimeout(function(){var in_=top()||!HD.classList.contains('hm');if(in_&&!g()&&!IG)history.pushState({bs:1},'');else if(!in_&&g()&&!IG){IG=1;history.back()}},0)}
+function syn(){if(STA)return;setTimeout(function(){var in_=top()||!HD.classList.contains('hm');if(in_&&!g()&&!IG)history.pushState({bs:1},'');else if(!in_&&g()&&!IG){IG=1;history.back()}},0)}
 document.addEventListener('click',syn);document.addEventListener('submit',syn);document.addEventListener('change',syn);
 window.addEventListener('popstate',function(){if(IG){IG=0;syn();return}if(g()){syn();return}bkA()});
 /* 電腦按 Esc 也是退一層；打字打到一半先清掉字，選字中不動 */
@@ -1094,7 +1095,26 @@ function bkA(){var d=top();
  else if(SL.length||SM)sclr();
  else if(HD.classList.contains('hm'))return;
  else if(HD.classList.contains('rdr')){if(HD.classList.contains('frm'))frg();else $('rhm').onclick()}
- else if(RET)grd();else upg();syn()}})();
+ else if(RET)grd();else upg();syn()}
+/* iPhone 從桌面圖示打開時，左邊緣往右滑由這裡處理。交給系統的話，會先閃出首頁的舊畫面才跳到上一層 */
+if(STA){var T=null,P=null;
+var fin=function(){if(!P)return;var p=P;P=null;clearTimeout(p.k);if(p.f)p.f();[p.o,p.b].forEach(function(n){if(n&&n.parentNode)n.parentNode.removeChild(n)});if(p.d){p.d.style.transition='';p.d.style.transform=''}};
+var mk=function(c){var n=document.createElement('div');n.className=c;n.setAttribute('aria-hidden','true');return n};
+var beg=function(){var d=top();if(d){P={d:d,e:d};return}if(SL.length||SM){P={};return}
+ var b=mk('swb'),o=mk('swp'),M=$('m'),r=M.getBoundingClientRect(),h=HD.cloneNode(true),c=M.cloneNode(true),A=HD.querySelectorAll('select,input'),B=h.querySelectorAll('select,input');
+ [].forEach.call(A,function(x,i){if(x.type==='checkbox')B[i].checked=x.checked;else if(x.tagName==='SELECT')B[i].selectedIndex=x.selectedIndex;else B[i].value=x.value});
+ c.style.cssText='position:absolute;margin:0;left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px';o.appendChild(h);o.appendChild(c);document.body.appendChild(b);document.body.appendChild(o);P={b:b,o:o,e:o}};
+var mv=function(x){if(P&&P.e)P.e.style.transform='translateX('+Math.max(0,x)+'px)'};
+var go=function(ok){if(!P)return;var p=P,q=matchMedia('(prefers-reduced-motion:reduce)').matches?0:200;
+ if(!p.e){fin();if(ok)bkA();return}
+ if(ok&&p.b){bkA();p.b.parentNode.removeChild(p.b);p.b=null}
+ if(ok&&p.d)p.f=function(){bkA()};
+ p.e.offsetWidth;p.e.style.transition='transform '+q+'ms ease-out';mv(ok?innerWidth:0);p.k=setTimeout(fin,q+10)};
+document.addEventListener('touchstart',function(e){var t=e.touches[0];if(e.touches.length>1){if(T&&T.on)go(0);T=null;return}T=null;if(t.clientX>24)return;fin();if(top()||!HD.classList.contains('hm')||SL.length||SM)T={x:t.clientX,y:t.clientY,q:[]}},{passive:true,capture:true});
+document.addEventListener('touchmove',function(e){if(!T)return;var t=e.touches[0],x=t.clientX-T.x,y=Math.abs(t.clientY-T.y);
+ if(!T.on){if(Math.abs(x)<8&&y<8)return;if(x<=0||y>x){T=null;return}T.on=1;clearTimeout(lp);lp=null;beg()}
+ if(e.cancelable)e.preventDefault();e.stopPropagation();T.l=x;T.q.push([Date.now(),x]);if(T.q.length>5)T.q.shift();mv(x)},{passive:false,capture:true});
+['touchend','touchcancel'].forEach(function(n){document.addEventListener(n,function(e){var t=T;T=null;if(!t||!t.on)return;e.stopPropagation();var a=t.q[0],b=t.q[t.q.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0;go(n==='touchend'&&v>-.1&&(t.l>innerWidth*.33||t.l>30&&v>.3))},{passive:true,capture:true})})}})();
 window.__t={lit:lit,lnm:lnm,LX:function(){if(!LX)lxi();return LX},toc:toc,lvs:lvs,rbx:rbx,RT:RT,QB:function(){qbi();return QB},mRank:mRank,mBx:mBx,pent:pent,psec:psec,PK:PK,ptok:ptok,rel:rel,dpl:dpl,dtext:dtext,dtt:dtt,DI:DI,vt:vt,MP:MP,def:function(i){return BI[DEF[i]]},NI:NI,dspans:dspans,LA:LA,LT:LT,DEF:DEF,V:V,D:D,linkRefs:linkRefs,CH:CH,BI:BI};if(window.WEB)$('home').textContent='聖經查經平台';home();window.BT=1;if(window.PT==='#f>button'&&!$('q').value.trim())window.PT=null;if(window.PT){var pt=document.querySelector(window.PT);window.PT=null;if(pt)pt.click()}}
 (function(){
 var m=document.getElementById('m'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
